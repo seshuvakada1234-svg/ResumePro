@@ -1,0 +1,14 @@
+# FreeResume
+
+> Online resume builder, resume templates and ATS resume review resources. ATS scores are estimates, not hiring guarantees.
+
+## Main resources
+- [Free resume builder](https://freeresume.dev/)
+- [Resume templates](https://freeresume.dev/templates)
+- [ATS resume checker](https://freeresume.dev/ats-checker)
+- [Resume examples](https://freeresume.dev/resume-examples)
+- [Resume writing guide](https://freeresume.dev/resume-guide)
+- [ATS format](https://freeresume.dev/ats-format)
+- [Career tips](https://freeresume.dev/tips)
+- [Privacy policy](https://freeresume.dev/privacy)
+- [Contact](https://freeresume.dev/contact)
