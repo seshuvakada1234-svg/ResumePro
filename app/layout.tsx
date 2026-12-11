@@ -169,6 +169,15 @@ export default function RootLayout({
         </ResumeFunnelProvider>
         <Footer />
 
+        {/* Monetag OnClick Popunder (Zone ID 12101432) */}
+        <Script
+          id="monetag-popunder-12101432"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `(function(s){s.dataset.zone='12101432',s.src='https://al5sm.com/tag.min.js'})([document.documentElement,document.body].filter(Boolean).pop().appendChild(document.createElement('script')));`,
+          }}
+        />
+
         {/* ✅ Monetag In - Page Push (Zone ID 11149485) */}
         <Script
           id="monetag-in-page-push"
