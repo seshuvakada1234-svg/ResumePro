@@ -5,7 +5,7 @@ import { CheckCircle2, Zap, ArrowRight, FileText, Star, Target, Award, Briefcase
 
 export const metadata: Metadata = {
   title: "Resume for Freshers in India 2026 | Ultimate Beginner's Guide",
-  description: "Download the best resume for freshers in India. 100% free ATS-friendly resume templates designed for students. Learn exactly what to put in your first CV.",
+  description: "Learn how to write a fresher resume in India, including education, projects, internships and relevant skills. Explore resume examples and templates.",
   keywords: ["resume for freshers in India", "fresher resume format", "ATS resume for students", "first job resume India", "CV for freshers"],
   alternates: {
     canonical: 'https://freeresume.dev/resume-guide',
@@ -28,7 +28,7 @@ export default function ResumeForFreshersPage() {
               A Complete Guide to <br/> <span className="text-indigo-600">Resume for Freshers</span> in India
             </h1>
             <p className="text-xl md:text-2xl text-slate-600 max-w-3xl mx-auto font-medium leading-relaxed">
-              Everything you need to know to build your first professional CV that beats the ATS and lands you an interview at top MNCs.
+              A fresher resume should include contact details, education, relevant skills, projects and any internships or volunteer experience. Tailor it to the job description and use clear, readable headings.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4 pt-6">
               <Link 
