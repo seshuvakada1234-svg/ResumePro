@@ -5,7 +5,7 @@ import { CheckCircle2, AlertCircle, FileText, Layout, Search, ArrowRight, Downlo
 
 export const metadata: Metadata = {
   title: "ATS Resume Format 2026 | Ultimate Guide for Indian Job Seekers",
-  description: "Download the most effective ATS resume format for 2026. Optimized for Indian companies like TCS, Infosys, and startups. Learn exactly how to clear the tracking system.",
+  description: "Learn how to format an ATS-friendly resume with clear headings, readable text and relevant job keywords. Includes practical guidance for Indian job seekers.",
   alternates: { canonical: 'https://freeresume.dev/ats-format' },
 };
 
@@ -20,7 +20,7 @@ export default function ATSResumeFormatPage() {
               ATS Resume Format <span className="text-indigo-600">2026 Edition</span>
             </h1>
             <p className="text-xl text-slate-600 max-w-3xl mx-auto font-medium leading-relaxed">
-              Everything you need to know about building a resume that actually gets past the software and into human hands.
+              An ATS-friendly resume uses readable text, standard section headings and relevant skills from the job description. No format guarantees an interview.
             </p>
           </div>
         </div>
