@@ -13,7 +13,7 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "FreeResume – Free ATS Resume Builder & Resume Checker",
   description:
-    "Build ATS-friendly resumes online for free. Download PDF instantly and improve your chances of getting shortlisted.",
+    "Build ATS-friendly resumes online for free. Create a resume, choose a template, download a PDF and review ATS compatibility.",
   keywords: [
     "free resume builder",
     "ATS resume builder",
@@ -37,16 +37,13 @@ export const metadata: Metadata = {
     "resume format for TCS Infosys Wipro",
   ],
   metadataBase: new URL("https://freeresume.dev"),
-  alternates: {
-    canonical: "https://freeresume.dev",
-  },
   robots: {
     index: true,
     follow: true,
   },
   openGraph: {
     title: "FreeResume – Free ATS Resume Builder & Resume Checker",
-    description: "Build ATS-friendly resumes online for free. Download PDF instantly and improve your chances of getting shortlisted.",
+    description: "Build ATS-friendly resumes online for free. Create a resume, choose a template, download a PDF and review ATS compatibility.",
     url: "https://freeresume.dev",
     siteName: "FreeResume",
     locale: "en_US",
@@ -63,7 +60,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "FreeResume – Free ATS Resume Builder & Resume Checker",
-    description: "Build ATS-friendly resumes online for free. Download PDF instantly and improve your chances of getting shortlisted.",
+    description: "Build ATS-friendly resumes online for free. Create a resume, choose a template, download a PDF and review ATS compatibility.",
     images: ["https://freeresume.dev/logo.png"],
   },
 };
@@ -127,9 +124,6 @@ export default function RootLayout({
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6397085715997255"
           crossOrigin="anonymous"
         ></script>
-
-        {/* ✅ Canonical */}
-        <link rel="canonical" href="https://freeresume.dev" />
 
         {/* ✅ Theme Color & Favicon/Meta */}
         <meta name="theme-color" content="#5B4DFF" />
