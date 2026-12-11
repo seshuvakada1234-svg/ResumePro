@@ -97,6 +97,10 @@ export default function RootLayout({
         "name": "FreeResume Builder",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web Browser",
+        "url": "https://freeresume.dev/",
+        "description": "Create a resume, choose a template, export a PDF and review estimated ATS compatibility.",
+        "publisher": { "@id": "https://freeresume.dev/#organization" },
+        "isAccessibleForFree": true,
         "offers": {
           "@type": "Offer",
           "price": "0",
