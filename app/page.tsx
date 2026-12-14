@@ -151,11 +151,11 @@ const EXAMPLES_CATEGORIES = [
 const FAQ_LIST = [
   {
     q: 'What is an ATS Resume?',
-    a: 'An ATS resume is formatted specifically to be read and indexed by an Applicant Tracking System (ATS), the automated screening software used by top global firms and Indian MNCs like TCS, Infosys, and Wipro. This software parses document text to find targeted keywords, experience, and academic marks. Bypassing this step successfully requires using clean, single-column templates, standard subheadings, and avoiding any graphic bars, tables, or complex shapes that scramble parsing engines.'
+    a: 'An ATS resume is formatted specifically to be read and indexed by an Applicant Tracking System (ATS), the automated screening software used by top global firms and Indian MNCs like TCS, Infosys, and Wipro. This software parses document text to find targeted keywords, experience, and academic marks. Clear headings, selectable text and a simple layout can improve readability, but ATS behavior varies by employer and software.'
   },
   {
     q: 'How to create a resume for freshers?',
-    a: 'To create a resume for freshers, focus on highlighting your academic scores (10th/12th/CGPA), relevant college capstone projects, coding profiles (such as GitHub or LeetCode), and technology certifications (like NPTEL or cloud badges). Since you lack extensive corporate experience, select a single-column, clean layout that minimizes empty whitespace and structures your education, major projects, and skill lists in a readable chronological feed. FreeResume.dev offers dedicated fresher templates that parse perfectly.'
+    a: 'To create a resume for freshers, focus on highlighting your academic scores (10th/12th/CGPA), relevant college capstone projects, coding profiles (such as GitHub or LeetCode), and technology certifications (like NPTEL or cloud badges). Since you lack extensive corporate experience, select a single-column, clean layout that minimizes empty whitespace and structures your education, major projects, and skill lists in a readable chronological feed. FreeResume.dev offers fresher templates designed for readable formatting. No template guarantees compatibility with every ATS.'
   },
   {
     q: 'How ATS Resume Score works?',
