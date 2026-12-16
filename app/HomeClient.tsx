@@ -171,7 +171,7 @@ const FAQ_LIST = [
   },
   {
     q: 'Is FreeResume.dev really completely free?',
-    a: 'Yes, 100%. FreeResume.dev is created to eliminate the frustrations of predatory resume builders across the web. We do not restrict features, we do not add watermarks, and we do not charge premium fees to download your final PDF. The platform is entirely supported by clean, standard advertising placements.'
+    a: 'The resume builder offers free PDF export without a watermark. Advertising may be displayed subject to site approval.'
   },
   {
     q: 'Can I download the resume as a PDF?',
@@ -179,7 +179,7 @@ const FAQ_LIST = [
   },
   {
     q: 'Is my input data secure on FreeResume.dev?',
-    a: 'Yes, your privacy is our highest priority. Your inputs are stored and processed entire inside your browser\'s local storage container dynamically. We do not sell, scrape, or distribute candidate data to third-party brokers.'
+    a: 'Resume information may be stored in your browser. Some features may send submitted information to servers for processing. See our privacy policy for details and storage choices.'
   },
   {
     q: 'Can I create and edit resumes on mobile devices?',
@@ -344,7 +344,7 @@ export default function Home() {
             'name': 'FreeResume.dev',
             'url': 'https://freeresume.dev',
             'logo': 'https://freeresume.dev/logo.png',
-            'description': 'Award-winning, 100% free resume builder in India. Craft standard, single-column, high-parsing, ATS-friendly resumes within minutes.',
+            'description': 'Free resume builder with editable templates, PDF export and a rule-based resume text checker.',
             'applicationCategory': 'BusinessApplication',
             'operatingSystem': 'All',
             'offers': {

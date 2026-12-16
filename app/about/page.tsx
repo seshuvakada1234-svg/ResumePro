@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import AboutClient from './AboutClient';
 
 export const metadata: Metadata = {
-  title: "About FreeResume | Official Free ATS Resume Builder",
-  description: "Learn about the mission behind the official FreeResume.dev, the #1 free ATS resume builder designed for Indian students and freshers.",
+  alternates: { canonical: 'https://freeresume.dev/about' },
+  title: "About FreeResume | Free Resume Builder",
+  description: "Learn about FreeResume.dev, its resume templates, PDF export and resume text review tools.",
 };
 
 export default function AboutPage() {

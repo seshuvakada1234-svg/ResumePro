@@ -112,7 +112,6 @@ function loadScript(src: string): Promise<void> {
   });
 }
 
-// ─── DUMMY JOBS FOR NATIONAL RECRUITMENT MATCH ────────────────────────────
 
 
 // ─── STATIC DATA CONFIGURATIONS ──────────────────────────────────────────────
@@ -282,7 +281,8 @@ export default function ATSScorePage() {
       };
 
       setScoreData(result);
-      localStorage.setItem('last_ats_score', JSON.stringify(result));
+      // Resume results stay in memory; do not persist uploaded resume feedback or job-description terms.
+      try { localStorage.removeItem('last_ats_score'); } catch { /* storage may be unavailable */ }
       setStatus('result');
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
