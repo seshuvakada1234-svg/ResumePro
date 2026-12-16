@@ -133,11 +133,6 @@ export default function RootLayout({
         <meta name="theme-color" content="#5B4DFF" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="apple-touch-icon" href="https://freeresume.dev/logo.png" />
-        {/* Monetag Push Notifications */}
-        <script src="https://5gvci.com/act/files/tag.min.js?z=11149487" data-cfasync="false" async />
-        {/* Monetag Vignette Banner and In-Page Push */}
-        <script dangerouslySetInnerHTML={{ __html: `(function(s){s.dataset.zone='11149486',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')));` }} />
-        <script dangerouslySetInnerHTML={{ __html: `(function(s){s.dataset.zone='11149485',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')));` }} />
       </head>
 
       <body className={`${inter.className} overflow-x-hidden`}>
@@ -171,16 +166,6 @@ export default function RootLayout({
           {children}
         </ResumeFunnelProvider>
         <Footer />
-
-        {/* Monetag OnClick Popunder (Zone ID 12101432) */}
-        <Script
-          id="monetag-popunder-12101432"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `(function(s){s.dataset.zone='12101432',s.src='https://al5sm.com/tag.min.js'})([document.documentElement,document.body].filter(Boolean).pop().appendChild(document.createElement('script')));`,
-          }}
-        />
-
       </body>
     </html>
   );
