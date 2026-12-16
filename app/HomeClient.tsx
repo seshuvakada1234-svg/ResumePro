@@ -70,10 +70,10 @@ const PREVIEW_TEMPLATES = [
 const PREMIUM_FEATURES = [
   {
     id: 'ai-builder',
-    title: 'AI Resume Builder',
-    desc: 'Generate summaries and professional descriptions using AI assistance.',
+    title: 'Resume Builder',
+    desc: 'Write and edit summaries and professional descriptions using structured resume fields.',
     emoji: '🤖',
-    badge: 'AI Powered',
+    badge: 'Editable',
     gradient: 'from-[#5B4DFF]/10 to-[#A855F7]/10',
     borderHover: 'hover:border-[#5B4DFF]/40',
     iconColor: 'text-[#5B4DFF]'
@@ -384,7 +384,7 @@ export default function Home() {
 
               {/* Subtitle */}
               <p className="text-base sm:text-lg md:text-xl text-slate-600 font-normal leading-relaxed max-w-2xl mx-auto">
-                Create job-winning resumes with AI assistance, modern templates, ATS optimization, and instant PDF downloads — completely free.
+                Create job-winning resumes with modern templates, ATS optimization, and instant PDF downloads — completely free.
               </p>
 
               {/* Buttons */}
@@ -414,7 +414,7 @@ export default function Home() {
                   { icon: <CheckCircle2 className="text-purple-600" size={16} />, text: 'No Credit Card Required' },
                   { icon: <Zap className="text-pink-500" size={16} />, text: 'ATS Friendly' },
                   { icon: <Download className="text-orange-500" size={16} />, text: 'Free PDF Download' },
-                  { icon: <Cpu className="text-purple-500" size={16} />, text: 'AI Powered' }
+                  { icon: <Cpu className="text-purple-500" size={16} />, text: 'Editable' }
                 ].map((item, id) => (
                   <div key={id} className="flex items-center gap-2 text-xs font-bold text-slate-600 uppercase tracking-tight">
                     {item.icon}
@@ -826,7 +826,7 @@ export default function Home() {
                 </div>
                 <div className="space-y-2 md:text-center">
                   <h3 className="text-lg font-bold text-slate-900 group-hover:text-emerald-600 transition-colors leading-snug">
-                    4️⃣ Score & AI Suggestions
+                    4️⃣ Score & Resume Feedback
                   </h3>
                   <p className="text-slate-500 font-medium text-xs sm:text-sm leading-relaxed">
                     Receive an ATS score along with personalized recommendations to improve keyword coverage and increase interview chances.

@@ -78,7 +78,7 @@ export default function PrivacyPolicy() {
             </p>
             <ul className="list-disc pl-6 space-y-2 text-slate-600">
               <li>The resume builder and score checker may store resume information and results in browser storage. You can clear this information using your browser settings.</li>
-              <li>Features that use server-side processing, including some AI or export operations, may transmit submitted information to servers. The score checker processes extracted resume text in the browser and may save results locally.</li>
+              <li>Features that use server-side processing, including some export operations, may transmit submitted information to servers. The score checker processes extracted resume text in the browser and may save results locally.</li>
               <li>The website uses HTTPS for network connections. No method of transmission or storage guarantees absolute security.</li>
             </ul>
           </section>

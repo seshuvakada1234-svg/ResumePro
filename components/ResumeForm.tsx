@@ -299,68 +299,6 @@ export const ResumeForm: React.FC<ResumeFormProps> = ({ initialData, onChange, o
     setExpandedSections((prev) => ({ ...prev, [section]: !prev[section] }));
   };
 
-  // Central suggestion caller
-  const handleAISuggest = async (type: string, payload: any, applyCallback: (text: string) => void) => {
-    const key = `${type}-${payload.index || 'main'}`;
-    setLoadingAISug(prev => ({ ...prev, [key]: true }));
-    toast.promise(
-      (async () => {
-        const res = await fetch('/api/ai/suggest', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ type, payload })
-        });
-        const data = await res.json();
-        if (data.error) throw new Error(data.error);
-        if (data.text) {
-          applyCallback(data.text);
-          return data.text;
-        }
-        throw new Error("Empty response");
-      })(),
-      {
-        loading: 'Consulting Gemini AI...',
-        success: () => {
-          setLoadingAISug(prev => ({ ...prev, [key]: false }));
-          return 'AI suggestion applied wonderfully! ✨';
-        },
-        error: (err) => {
-          setLoadingAISug(prev => ({ ...prev, [key]: false }));
-          return `AI Suggest failed: ${err.message}`;
-        }
-      }
-    );
-  };
-
-  // Suggest specific skills using AI
-  const handleAISkillsSuggest = async () => {
-    const key = 'skills-suggest';
-    setLoadingAISug(prev => ({ ...prev, [key]: true }));
-    try {
-      const res = await fetch('/api/ai/suggest', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'skills',
-          payload: {
-            title: watchedData.title,
-            currentSkills: watchedData.skills?.map(s => s.name).join(', ')
-          }
-        })
-      });
-      const data = await res.json();
-      if (data.text) {
-        const items = data.text.split(',').map((s: string) => s.trim()).filter((s: string) => s.length > 0);
-        setSuggestedSkills(items);
-        toast.success("Loaded AI suggested skills bank!");
-      }
-    } catch (err) {
-      toast.error("Failed to suggest skills with AI");
-    } finally {
-      setLoadingAISug(prev => ({ ...prev, [key]: false }));
-    }
-  };
-
   const handleAddSuggestedSkill = (skillName: string) => {
     // Check if skill already exists
     const exists = watchedData.skills?.some(s => s.name.toLowerCase() === skillName.toLowerCase());
@@ -538,25 +476,7 @@ export const ResumeForm: React.FC<ResumeFormProps> = ({ initialData, onChange, o
                         <div className="space-y-1 md:col-span-2 mt-2">
                           <div className="flex items-center justify-between mb-1.5">
                             <label className="text-xs font-bold text-[#0F172A] uppercase tracking-wider">Professional Summary</label>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                handleAISuggest('summary', {
-                                  fullName: watchedData.personalInfo.fullName,
-                                  skills: watchedData.skills?.map(s => s.name).join(', '),
-                                  title: watchedData.title
-                                }, (text) => setValue('personalInfo.summary', text));
-                              }}
-                              disabled={loadingAISug['summary-main']}
-                              className="text-xs font-bold text-[#5B4DFF] flex items-center gap-1.5 hover:text-[#A855F7] transition-all bg-[#5B4DFF]/5 px-3 py-1.5 rounded-full hover:bg-[#5B4DFF]/10"
-                            >
-                              {loadingAISug['summary-main'] ? (
-                                <div className="w-3.5 h-3.5 border-2 border-[#5B4DFF] border-t-transparent rounded-full animate-spin" />
-                              ) : (
-                                <Sparkles size={13} className="text-[#5B4DFF]" />
-                              )}
-                              AI Suggest
-                            </button>
+                            
                           </div>
                           <textarea 
                             {...register('personalInfo.summary')} 
@@ -822,22 +742,7 @@ export const ResumeForm: React.FC<ResumeFormProps> = ({ initialData, onChange, o
                                           <div className="space-y-1 sm:col-span-2">
                                             <div className="flex justify-between items-center">
                                               <label className="text-[10px] font-bold text-[#0F172A] uppercase tracking-wider">Description</label>
-                                              <button
-                                                type="button"
-                                                onClick={() => {
-                                                  const nameVal = watchedData.projects?.[index]?.name;
-                                                  const descVal = watchedData.projects?.[index]?.description;
-                                                  handleAISuggest('project', {
-                                                    index,
-                                                    name: nameVal,
-                                                    description: descVal
-                                                  }, (text) => setValue(`projects.${index}.description`, text));
-                                                }}
-                                                disabled={loadingAISug[sugKey]}
-                                                className="text-[10px] font-bold text-[#5B4DFF] flex items-center gap-1 hover:text-[#A855F7] transition-all cursor-pointer"
-                                              >
-                                                {loadingAISug[sugKey] ? "Suggesting..." : "✨ AI Suggest"}
-                                              </button>
+                                              
                                             </div>
                                             <textarea {...register(`projects.${index}.description`)} placeholder="Summarize key features..." rows={2} className="w-full p-3 bg-white border border-gray-200 rounded-xl outline-none text-xs font-semibold text-[#0F172A] focus:border-[#A855F7] focus:ring-4 focus:ring-[#A855F7]/10 transition-all resize-none" />
                                           </div>
@@ -884,24 +789,7 @@ export const ResumeForm: React.FC<ResumeFormProps> = ({ initialData, onChange, o
                                           <div className="space-y-1 sm:col-span-2">
                                             <div className="flex justify-between items-center">
                                               <label className="text-[10px] font-bold text-[#0F172A] uppercase tracking-wider">Description</label>
-                                              <button
-                                                type="button"
-                                                onClick={() => {
-                                                  const companyVal = watchedData.internships?.[index]?.company;
-                                                  const roleVal = watchedData.internships?.[index]?.role;
-                                                  const descVal = watchedData.internships?.[index]?.description;
-                                                  handleAISuggest('internship', {
-                                                    index,
-                                                    role: roleVal,
-                                                    company: companyVal,
-                                                    description: descVal
-                                                  }, (text) => setValue(`internships.${index}.description` as any, text));
-                                                }}
-                                                disabled={loadingAISug[sugKey]}
-                                                className="text-[10px] font-bold text-[#5B4DFF] flex items-center gap-1 hover:text-[#A855F7] transition-all cursor-pointer"
-                                              >
-                                                {loadingAISug[sugKey] ? "Suggesting..." : "✨ AI Suggest"}
-                                              </button>
+                                              
                                             </div>
                                             <textarea {...register(`internships.${index}.description` as any)} placeholder="Summarize responsibilities..." rows={2} className="w-full p-3 bg-white border border-gray-200 rounded-xl outline-none text-xs font-semibold text-[#0F172A] focus:border-[#A855F7] focus:ring-4 focus:ring-[#A855F7]/10 transition-all resize-none" />
                                           </div>
@@ -944,24 +832,7 @@ export const ResumeForm: React.FC<ResumeFormProps> = ({ initialData, onChange, o
                                           <div className="space-y-1 sm:col-span-2">
                                             <div className="flex justify-between items-center">
                                               <label className="text-[10px] font-bold text-[#0F172A] uppercase tracking-wider">Description</label>
-                                              <button
-                                                type="button"
-                                                onClick={() => {
-                                                  const orgVal = watchedData.volunteerExperience?.[index]?.organization;
-                                                  const roleVal = watchedData.volunteerExperience?.[index]?.role;
-                                                  const descVal = watchedData.volunteerExperience?.[index]?.description;
-                                                  handleAISuggest('volunteer', {
-                                                    index,
-                                                    role: roleVal,
-                                                    organization: orgVal,
-                                                    description: descVal
-                                                  }, (text) => setValue(`volunteerExperience.${index}.description` as any, text));
-                                                }}
-                                                disabled={loadingAISug[sugKey]}
-                                                className="text-[10px] font-bold text-[#5B4DFF] flex items-center gap-1 hover:text-[#A855F7] transition-all cursor-pointer"
-                                              >
-                                                {loadingAISug[sugKey] ? "Suggesting..." : "✨ AI Suggest"}
-                                              </button>
+                                              
                                             </div>
                                             <textarea {...register(`volunteerExperience.${index}.description` as any)} placeholder="Describe your contribution..." rows={2} className="w-full p-3 bg-white border border-gray-200 rounded-xl outline-none text-xs font-semibold text-[#0F172A] focus:border-[#A855F7] focus:ring-4 focus:ring-[#A855F7]/10 transition-all resize-none" />
                                           </div>
@@ -1004,24 +875,7 @@ export const ResumeForm: React.FC<ResumeFormProps> = ({ initialData, onChange, o
                                           <div className="space-y-1 sm:col-span-2">
                                             <div className="flex justify-between items-center">
                                               <label className="text-[10px] font-bold text-[#0F172A] uppercase tracking-wider">Description</label>
-                                              <button
-                                                type="button"
-                                                onClick={() => {
-                                                  const titleVal = watchedData.achievements?.[index]?.title;
-                                                  const orgVal = watchedData.achievements?.[index]?.organization;
-                                                  const descVal = watchedData.achievements?.[index]?.description;
-                                                  handleAISuggest('achievement', {
-                                                    index,
-                                                    title: titleVal,
-                                                    organization: orgVal,
-                                                    description: descVal
-                                                  }, (text) => setValue(`achievements.${index}.description` as any, text));
-                                                }}
-                                                disabled={loadingAISug[sugKey]}
-                                                className="text-[10px] font-bold text-[#5B4DFF] flex items-center gap-1 hover:text-[#A855F7] transition-all cursor-pointer"
-                                              >
-                                                {loadingAISug[sugKey] ? "Suggesting..." : "✨ AI Suggest"}
-                                              </button>
+                                              
                                             </div>
                                             <textarea {...register(`achievements.${index}.description` as any)} placeholder="Explain the context of this award..." rows={2} className="w-full p-3 bg-white border border-gray-200 rounded-xl outline-none text-xs font-semibold text-[#0F172A] focus:border-[#A855F7] focus:ring-4 focus:ring-[#A855F7]/10 transition-all resize-none" />
                                           </div>
@@ -1081,29 +935,7 @@ export const ResumeForm: React.FC<ResumeFormProps> = ({ initialData, onChange, o
                                     <div className="space-y-1 md:col-span-2">
                                       <div className="flex justify-between items-center mb-1.5 pt-1">
                                         <label className={labelClass}>Job Description & Achievements</label>
-                                        <button
-                                          type="button"
-                                          onClick={() => {
-                                            const companyVal = watchedData.experience?.[index]?.company;
-                                            const positionVal = watchedData.experience?.[index]?.position;
-                                            const descVal = watchedData.experience?.[index]?.description;
-                                            handleAISuggest('experience', {
-                                              index,
-                                              position: positionVal,
-                                              company: companyVal,
-                                              description: descVal
-                                            }, (text) => setValue(`experience.${index}.description`, text));
-                                          }}
-                                          disabled={loadingAISug[sugKey]}
-                                          className="text-xs font-bold text-[#5B4DFF] flex items-center gap-1.5 hover:text-[#A855F7] transition-all bg-[#5B4DFF]/5 px-3 py-1.5 rounded-full hover:bg-[#5B4DFF]/10"
-                                        >
-                                          {loadingAISug[sugKey] ? (
-                                            <div className="w-3.5 h-3.5 border-2 border-[#5B4DFF] border-t-transparent rounded-full animate-spin" />
-                                          ) : (
-                                            <Sparkles size={13} className="text-[#5B4DFF]" />
-                                          )}
-                                          AI Suggest
-                                        </button>
+                                        
                                       </div>
                                       <textarea
                                         {...register(`experience.${index}.description`)}
@@ -1166,19 +998,7 @@ export const ResumeForm: React.FC<ResumeFormProps> = ({ initialData, onChange, o
                     >
                       <div className="pt-6 space-y-4">
                         <div className="flex justify-between items-center sm:pt-1">
-                          <button
-                            type="button"
-                            onClick={handleAISkillsSuggest}
-                            disabled={loadingAISug['skills-suggest']}
-                            className="text-xs font-bold text-[#5B4DFF] flex items-center gap-1.5 hover:text-[#A855F7] transition-all bg-[#5B4DFF]/5 px-3.5 py-1.5 rounded-full hover:bg-[#5B4DFF]/10"
-                          >
-                            {loadingAISug['skills-suggest'] ? (
-                              <div className="w-3.5 h-3.5 border-2 border-[#5B4DFF] border-t-transparent rounded-full animate-spin" />
-                            ) : (
-                              <Sparkles size={13} className="text-[#5B4DFF]" />
-                            )}
-                            Predict Relevant Skills with AI
-                          </button>
+                          
                           
                           <button
                             type="button"
@@ -1396,7 +1216,7 @@ export const ResumeForm: React.FC<ResumeFormProps> = ({ initialData, onChange, o
                                 </div>
                                 <div className="space-y-1">
                                   <label className={labelClass}>Technologies Used</label>
-                                  <input {...register(`projects.${index}.technologies`)} placeholder="e.g. React, Next.js, Tailwind, Gemini API" className={inputClass} />
+                                  <input {...register(`projects.${index}.technologies`)} placeholder="e.g. React, Next.js, Tailwind, REST APIs" className={inputClass} />
                                 </div>
                                 <div className="space-y-1">
                                   <label className={labelClass}>Duration</label>
@@ -1418,27 +1238,7 @@ export const ResumeForm: React.FC<ResumeFormProps> = ({ initialData, onChange, o
                                 <div className="space-y-1 md:col-span-2">
                                   <div className="flex justify-between items-center mb-1.5 pt-1">
                                     <label className={labelClass}>Project Description</label>
-                                    <button
-                                      type="button"
-                                      onClick={() => {
-                                        const nameVal = watchedData.projects?.[index]?.name;
-                                        const descVal = watchedData.projects?.[index]?.description;
-                                        handleAISuggest('project', {
-                                          index,
-                                          name: nameVal,
-                                          description: descVal
-                                        }, (text) => setValue(`projects.${index}.description`, text));
-                                      }}
-                                      disabled={loadingAISug[sugKey]}
-                                      className="text-xs font-bold text-[#5B4DFF] flex items-center gap-1.5 hover:text-[#A855F7] transition-all bg-[#5B4DFF]/5 px-3 py-1.5 rounded-full hover:bg-[#5B4DFF]/10 cursor-pointer"
-                                    >
-                                      {loadingAISug[sugKey] ? (
-                                        <div className="w-3.5 h-3.5 border-2 border-[#5B4DFF] border-t-transparent rounded-full animate-spin" />
-                                      ) : (
-                                        <Sparkles size={13} className="text-[#5B4DFF]" />
-                                      )}
-                                      AI Suggest
-                                    </button>
+                                    
                                   </div>
                                   <textarea
                                     {...register(`projects.${index}.description`)}
@@ -1596,29 +1396,7 @@ export const ResumeForm: React.FC<ResumeFormProps> = ({ initialData, onChange, o
                                 <div className="space-y-1 md:col-span-2">
                                   <div className="flex justify-between items-center mb-1.5 pt-1">
                                     <label className={labelClass}>Description & Responsibilities</label>
-                                    <button
-                                      type="button"
-                                      onClick={() => {
-                                        const companyVal = watchedData.internships?.[index]?.company;
-                                        const roleVal = watchedData.internships?.[index]?.role;
-                                        const descVal = watchedData.internships?.[index]?.description;
-                                        handleAISuggest('internship', {
-                                          index,
-                                          role: roleVal,
-                                          company: companyVal,
-                                          description: descVal
-                                        }, (text) => setValue(`internships.${index}.description` as any, text));
-                                      }}
-                                      disabled={loadingAISug[sugKey]}
-                                      className="text-xs font-bold text-[#5B4DFF] flex items-center gap-1.5 hover:text-[#A855F7] transition-all bg-[#5B4DFF]/5 px-3 py-1.5 rounded-full hover:bg-[#5B4DFF]/10 cursor-pointer"
-                                    >
-                                      {loadingAISug[sugKey] ? (
-                                        <div className="w-3.5 h-3.5 border-2 border-[#5B4DFF] border-t-transparent rounded-full animate-spin" />
-                                      ) : (
-                                        <Sparkles size={13} className="text-[#5B4DFF]" />
-                                      )}
-                                      AI Suggest
-                                    </button>
+                                    
                                   </div>
                                   <textarea
                                     {...register(`internships.${index}.description` as any)}
@@ -1716,29 +1494,7 @@ export const ResumeForm: React.FC<ResumeFormProps> = ({ initialData, onChange, o
                                 <div className="space-y-1 md:col-span-2">
                                   <div className="flex justify-between items-center mb-1.5 pt-1">
                                     <label className={labelClass}>Role Description</label>
-                                    <button
-                                      type="button"
-                                      onClick={() => {
-                                        const orgVal = watchedData.volunteerExperience?.[index]?.organization;
-                                        const roleVal = watchedData.volunteerExperience?.[index]?.role;
-                                        const descVal = watchedData.volunteerExperience?.[index]?.description;
-                                        handleAISuggest('volunteer', {
-                                          index,
-                                          role: roleVal,
-                                          organization: orgVal,
-                                          description: descVal
-                                        }, (text) => setValue(`volunteerExperience.${index}.description` as any, text));
-                                      }}
-                                      disabled={loadingAISug[sugKey]}
-                                      className="text-xs font-bold text-[#5B4DFF] flex items-center gap-1.5 hover:text-[#A855F7] transition-all bg-[#5B4DFF]/5 px-3 py-1.5 rounded-full hover:bg-[#5B4DFF]/10 cursor-pointer"
-                                    >
-                                      {loadingAISug[sugKey] ? (
-                                        <div className="w-3.5 h-3.5 border-2 border-[#5B4DFF] border-t-transparent rounded-full animate-spin" />
-                                      ) : (
-                                        <Sparkles size={13} className="text-[#5B4DFF]" />
-                                      )}
-                                      AI Suggest
-                                    </button>
+                                    
                                   </div>
                                   <textarea
                                     {...register(`volunteerExperience.${index}.description` as any)}
@@ -1831,29 +1587,7 @@ export const ResumeForm: React.FC<ResumeFormProps> = ({ initialData, onChange, o
                                 <div className="space-y-1 md:col-span-2">
                                   <div className="flex justify-between items-center mb-1.5 pt-1">
                                     <label className={labelClass}>Description / Context</label>
-                                    <button
-                                      type="button"
-                                      onClick={() => {
-                                        const titleVal = watchedData.achievements?.[index]?.title;
-                                        const orgVal = watchedData.achievements?.[index]?.organization;
-                                        const descVal = watchedData.achievements?.[index]?.description;
-                                        handleAISuggest('achievement', {
-                                          index,
-                                          title: titleVal,
-                                          organization: orgVal,
-                                          description: descVal
-                                        }, (text) => setValue(`achievements.${index}.description` as any, text));
-                                      }}
-                                      disabled={loadingAISug[sugKey]}
-                                      className="text-xs font-bold text-[#5B4DFF] flex items-center gap-1.5 hover:text-[#A855F7] transition-all bg-[#5B4DFF]/5 px-3 py-1.5 rounded-full hover:bg-[#5B4DFF]/10 cursor-pointer"
-                                    >
-                                      {loadingAISug[sugKey] ? (
-                                        <div className="w-3.5 h-3.5 border-2 border-[#5B4DFF] border-t-transparent rounded-full animate-spin" />
-                                      ) : (
-                                        <Sparkles size={13} className="text-[#5B4DFF]" />
-                                      )}
-                                      AI Suggest
-                                    </button>
+                                    
                                   </div>
                                   <textarea
                                     {...register(`achievements.${index}.description` as any)}
