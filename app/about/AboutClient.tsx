@@ -171,7 +171,7 @@ export default function AboutClient() {
           <div className="bg-slate-50 p-8 md:p-12 rounded-3xl border border-gray-150 shadow-sm relative">
             <div className="absolute top-1 left-2 text-6xl text-slate-200/80 font-serif">“</div>
             <p className="text-lg text-slate-600 leading-relaxed text-center relative z-10 font-medium">
-              FreeResume.dev was established with a singular focus—empowering Indian graduates, Engineering freshers, and B.Com/MBA candidates to navigate automated recruitment pipelines successfully. While existing commercial builders charge heavy recurring fees, our platform guarantees that premium, recruiter-tested, single-page ATS-optimized templates remain permanently free, accessible, and high-quality.
+              FreeResume.dev was established with a singular focus—empowering Indian graduates, Engineering freshers, and B.Com/MBA candidates to navigate automated recruitment pipelines successfully. While existing commercial builders charge heavy recurring fees, our platform offers free resume templates designed for readable presentation.
             </p>
             <div className="absolute bottom-1 right-2 text-6xl text-slate-200/80 font-serif">”</div>
           </div>
@@ -203,7 +203,7 @@ export default function AboutClient() {
               <div className="bg-white p-8 rounded-3xl border border-slate-100 space-y-4 shadow-xs">
                 <h3 className="font-bold text-slate-900 text-lg">2. Automated ATS Diagnostics</h3>
                 <p className="text-sm text-slate-500 leading-relaxed">
-                  We submit all template layouts through standard industry parers to guarantee Character Recognition (OCR), logical syntax reading paths, and 100% clean parsing scores on platforms such as Workday, Taleo, and iON setups.
+                  Our templates aim to support readable text and clear section headings. Parsing varies across recruitment systems.
                 </p>
               </div>
 

@@ -1,161 +1,23 @@
 export interface ScoringResult {
-  score: number;
-  breakdown: {
-    keywords: number;
-    experience: number;
-    formatting: number;
-    completeness: number;
-    readability: number;
-  };
-  improvements: string[];
+ score: number;
+ breakdown: { keywords: number; experience: number; formatting: number; completeness: number; readability: number };
+ improvements: string[];
 }
-
 export function calculateATSScore(text: string): ScoringResult {
-  // 🔹 Normalize text
-  const t = text
-    .toLowerCase()
-    .replace(/[^a-z0-9\s]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-
-  const words = t.split(' ').filter(Boolean);
-  const wordCount = words.length;
-
-  // 🔹 Smart match
-  function match(word: string) {
-    return new RegExp(`\\b${word}\\w*`, 'i').test(t);
-  }
-
-  // =========================
-  // 1. KEYWORDS (STRICT)
-  // =========================
-  const keywords = [
-    'react','node','javascript','typescript','python','java',
-    'sql','mongodb','aws','docker','api','rest','graphql',
-    'html','css','git','linux'
-  ];
-
-  const foundKeywords = keywords.filter(k => match(k));
-  const keywordDensity = foundKeywords.length / keywords.length;
-
-  let keywordsScore =
-    keywordDensity === 0 ? 5 :
-    keywordDensity < 0.2 ? 20 :
-    keywordDensity < 0.4 ? 40 :
-    keywordDensity < 0.6 ? 60 :
-    keywordDensity < 0.8 ? 75 : 90;
-
-  // =========================
-  // 2. EXPERIENCE (REAL QUALITY)
-  // =========================
-  const verbs = [
-    'develop','build','implement','design','create',
-    'improve','optimize','reduce','increase',
-    'manage','analyze','deliver','lead'
-  ];
-
-  const foundVerbs = verbs.filter(v => match(v));
-
-  const hasMetrics =
-    /\d+%|\d+\s+(users|projects|clients|apps|systems)/.test(t);
-
-  let experienceScore =
-    foundVerbs.length === 0 ? 10 :
-    foundVerbs.length < 2 ? 30 :
-    foundVerbs.length < 4 ? 50 :
-    foundVerbs.length < 6 ? 70 : 85;
-
-  if (hasMetrics) experienceScore += 10;
-  experienceScore = Math.min(100, experienceScore);
-
-  // =========================
-  // 3. COMPLETENESS (REAL CHECK)
-  // =========================
-  const hasSkills =
-    t.includes('skills') && t.split('skills')[1]?.length > 30;
-
-  const hasProjects =
-    t.includes('project') && t.split('project')[1]?.length > 40;
-
-  const hasExperienceSection =
-    t.includes('experience') && foundVerbs.length > 0;
-
-  const hasEducation =
-    /b\.?tech|degree|university|college/.test(t);
-
-  let completenessScore = 0;
-
-  if (hasSkills) completenessScore += 25;
-  if (hasProjects) completenessScore += 25;
-  if (hasExperienceSection) completenessScore += 25;
-  if (hasEducation) completenessScore += 25;
-
-  // =========================
-  // 4. FORMATTING (REAL ATS)
-  // =========================
-  const isTooShort = wordCount < 150;
-  const isTooLong = wordCount > 1000;
-
-  let formattingScore =
-    isTooShort ? 20 :
-    isTooLong ? 60 :
-    80;
-
-  // =========================
-  // 5. READABILITY
-  // =========================
-  let readabilityScore =
-    hasMetrics ? 85 : 50;
-
-  // =========================
-  // FINAL SCORE (NO FAKE BOOST)
-  // =========================
-  const finalScore = Math.round(
-    keywordsScore * 0.30 +
-    experienceScore * 0.25 +
-    formattingScore * 0.15 +
-    completenessScore * 0.15 +
-    readabilityScore * 0.15
-  );
-
-  // =========================
-  // IMPROVEMENTS
-  // =========================
-  const improvements: string[] = [];
-
-  if (keywordsScore < 50) {
-    improvements.push("Add job-specific keywords like React, SQL, APIs.");
-  }
-
-  if (experienceScore < 50) {
-    improvements.push("Use strong action verbs and describe impact.");
-  }
-
-  if (!hasMetrics) {
-    improvements.push("Add measurable results (e.g., improved performance by 30%).");
-  }
-
-  if (!hasProjects) {
-    improvements.push("Add a Projects section (very important for freshers).");
-  }
-
-  if (wordCount < 150) {
-    improvements.push("Resume is too short — add more content.");
-  }
-
-  if (improvements.length === 0) {
-    improvements.push("Strong resume — tailor it to job descriptions.");
-  }
-
-  return {
-    score: finalScore,
-    breakdown: {
-      keywords: Math.round(keywordsScore),
-      experience: Math.round(experienceScore),
-      formatting: Math.round(formattingScore),
-      completeness: Math.round(completenessScore),
-      readability: Math.round(readabilityScore),
-    },
-    improvements: improvements.slice(0, 4),
-  };
+ const t = text.trim();
+ const words = t.match(/[\p{L}\p{N}]+/gu) || [];
+ const skills = /\b(skills|competencies|qualifications|expertise)\b/i.test(t);
+ const work = /\b(experience|employment|internships?|projects?|volunteering|clinical placements?)\b/i.test(t);
+ const education = /\b(education|degree|diploma|university|college|certifications?|training)\b/i.test(t);
+ const contact = /[^\s@]+@[^\s@]+\.[^\s@]+/.test(t) || /\+?\d[\d ()-]{8,}\d/.test(t);
+ const verbs = (t.match(/\b(managed|supported|created|developed|prepared|reviewed|assisted|taught|treated|coordinated|maintained|analyzed|delivered|implemented|organized|reconciled|designed|built|led|improved)\b/gi)||[]).length;
+ const breakdown = {keywords: skills ? 100 : 0, experience: work ? Math.min(100, 40 + verbs*15) : 0, formatting: words.length >= 100 ? 100 : Math.min(100,words.length), completeness: [skills,work,education,contact].filter(Boolean).length*25, readability: words.length ? Math.round(100*words.filter(w=>w.length<=25).length/words.length) : 0};
+ const score = words.length ? Math.round(breakdown.keywords*.30+breakdown.experience*.25+breakdown.formatting*.15+breakdown.completeness*.15+breakdown.readability*.15) : 0;
+ const improvements: string[] = [];
+ if(!skills) improvements.push('Describe relevant skills and qualifications you actually possess.');
+ if(!work) improvements.push('Describe relevant work, projects, placements or volunteering.');
+ if(!education) improvements.push('Include relevant education or training.');
+ if(!contact) improvements.push('Check that contact details are present.');
+ if(verbs<3) improvements.push('Explain your own actions and outcomes using specific examples.');
+ return {score,breakdown,improvements};
 }

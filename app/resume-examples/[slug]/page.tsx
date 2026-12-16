@@ -49,7 +49,7 @@ export default async function ResumeExamplePage({ params }: Props) {
     Most top multinational corporations (MNCs) such as TCS, Wipro, Infosys, Cognizant, and Accenture, as well as fast-growing digital startups, 
     utilize automated Applicant Tracking Systems (ATS) to filter, score, and rank thousands of candidate resumes before a human recruiter ever sees them. 
     If your resume is formatted incorrectly, contains multi-column graphical grids, relies on images, or lacks core role-specific keywords, 
-    your application is likely to be automatically rejected. In this comprehensive, 1500+ word masterclass, we will dissect a pristine, 100% ATS-ready 
+    your application is likely to be automatically rejected. In this comprehensive, resume guide, we will dissect a pristine, illustrative 
     ${example.role} resume sample, explore industry-best keywords, outline step-by-step section writing rules, and show you exactly how to structure 
     a job-winning CV in under 5 minutes.
   `;
@@ -129,7 +129,7 @@ export default async function ResumeExamplePage({ params }: Props) {
             {example.role} <span className="text-indigo-600">Resume Example</span> for Freshers
           </h1>
           <p className="text-lg md:text-xl text-slate-500 max-w-3xl leading-relaxed relative z-10">
-            A comprehensive, field-tested guide and structural blueprint to help you land your first corporate role. 
+            Illustrative resume example. Names, achievements and metrics are samples, not verified employment records. 
             Optimized specifically for Indian candidates applying to top MNCs and hyper-growth startups.
           </p>
 
@@ -140,7 +140,7 @@ export default async function ResumeExamplePage({ params }: Props) {
             </div>
             <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100">
               <span className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">ATS Testing Metric</span>
-              <span className="text-xl font-bold text-indigo-600">100% Clean Pass Score</span>
+              <span className="text-xl font-bold text-indigo-600">Not independently tested</span>
             </div>
             <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100">
               <span className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Difficulty Tier</span>

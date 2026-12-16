@@ -19,7 +19,6 @@ import {
 import { calculateATSScore } from '@/constants/atsScorer';
 import { generateAIFeedback } from '@/constants/generateAIFeedback';
 import { AIFeedbackPanel } from '@/components/AIFeedbackPanel';
-import { JobMatches } from '@/components/ATSFlow/JobMatches';
 import { templates } from '@/constants/templates';
 import TemplateThumbnail from '@/components/TemplateThumbnail';
 
@@ -113,28 +112,24 @@ function loadScript(src: string): Promise<void> {
 }
 
 // ─── DUMMY JOBS FOR NATIONAL RECRUITMENT MATCH ────────────────────────────
-const DUMMY_JOBS = [
-  { title: 'Frontend Developer', company: 'TechCorp India', location: 'Bangalore (Remote)', salary: '₹12L - ₹18L PA', match: 92, url: '#' },
-  { title: 'React Engineer', company: 'Innovate Solutions', location: 'Hyderabad', salary: '₹15L - ₹22L PA', match: 88, url: '#' },
-  { title: 'Software Developer', company: 'Global Systems', location: 'Pune', salary: '₹10L - ₹15L PA', match: 85, url: '#' },
-];
+
 
 // ─── STATIC DATA CONFIGURATIONS ──────────────────────────────────────────────
 const BENEFITS = [
   {
     icon: <Zap className="text-purple-600" size={24} />,
     title: 'Instant ATS Analysis',
-    desc: 'Industry-standard parsing engine evaluates your text architecture and structure in seconds.'
+    desc: 'Rule-based checks evaluate extracted resume text.'
   },
   {
     icon: <FileText className="text-pink-500" size={24} />,
     title: 'Resume Parsing Check',
-    desc: 'Audit the extraction layer to confirm proper parsing by leading ATS systems (TCS, Infosys).'
+    desc: 'Review extracted text; employer parsing may differ.'
   },
   {
     icon: <BarChart3 className="text-orange-500" size={24} />,
     title: 'Keyword Matching',
-    desc: 'Scan candidate profiles against critical job description parameters and stacks.'
+    desc: 'Review evidence of skills in your resume.'
   },
   {
     icon: <Sparkles className="text-indigo-600" size={24} />,
@@ -159,11 +154,11 @@ const FAQ_DATA = [
   },
   {
     q: 'How is the score calculated?',
-    a: 'We evaluate several critical parameters: keyword density, formatting compliance (no tables or complex structures that scramble text), presence of main sections (Skills, Projects, Education, Work Experience), readability length, and use of strong action verbs.'
+    a: 'We assess skills evidence, experience, text length, section completeness and text readability. We do not test actual document layout or employer screening systems.'
   },
   {
     q: 'What is considered a good ATS score?',
-    a: 'A score of 80% or above is considered exceptional. Resumes in this range are highly optimized to pass through initial automated keyword screens used by major MNCs like Tata Consultancy Services, Capgemini, and Infosys.'
+    a: 'This is a local heuristic score, not an employer ATS result or hiring prediction.'
   },
   {
     q: 'Why is my ATS score low?',
@@ -256,7 +251,7 @@ export default function ATSScorePage() {
         extractedText = await file.text();
       }
 
-      setAnalyzingStep('Comparing candidate metrics against national databases...');
+      setAnalyzingStep('Checking extracted resume text...');
 
       if (!extractedText.trim() || extractedText.length < 50) {
         throw new Error("We couldn't extract readable text layers from this file. Please make sure the file is not password-protected, encrypted, or empty.");
@@ -266,19 +261,20 @@ export default function ATSScorePage() {
       const aiFeedback = generateAIFeedback(extractedText);
 
       // Map breakdown categories
-      const breakdown = [
-        { label: 'Keywords Match', value: scored.breakdown.keywords, weight: 30, color: scored.breakdown.keywords >= 75 ? 'text-emerald-600' : scored.breakdown.keywords >= 50 ? 'text-amber-500' : 'text-rose-500', barColor: scored.breakdown.keywords >= 75 ? 'bg-gradient-to-r from-emerald-500 to-green-400' : scored.breakdown.keywords >= 50 ? 'bg-amber-500' : 'bg-rose-500' },
-        { label: 'Formatting Score', value: scored.breakdown.completeness, weight: 15, color: scored.breakdown.completeness >= 75 ? 'text-emerald-600' : scored.breakdown.completeness >= 50 ? 'text-amber-500' : 'text-rose-500', barColor: scored.breakdown.completeness >= 75 ? 'bg-gradient-to-r from-emerald-500 to-green-400' : scored.breakdown.completeness >= 50 ? 'bg-amber-500' : 'bg-rose-500' },
-        { label: 'Readability Score', value: scored.breakdown.readability, weight: 15, color: scored.breakdown.readability >= 75 ? 'text-emerald-600' : scored.breakdown.readability >= 50 ? 'text-amber-500' : 'text-rose-500', barColor: scored.breakdown.readability >= 75 ? 'bg-gradient-to-r from-emerald-500 to-green-400' : scored.breakdown.readability >= 50 ? 'bg-amber-500' : 'bg-rose-500' },
-        { label: 'Skills Coverage', value: scored.breakdown.formatting, weight: 20, color: scored.breakdown.formatting >= 75 ? 'text-emerald-600' : scored.breakdown.formatting >= 50 ? 'text-amber-500' : 'text-rose-500', barColor: scored.breakdown.formatting >= 75 ? 'bg-gradient-to-r from-emerald-500 to-green-400' : scored.breakdown.formatting >= 50 ? 'bg-amber-500' : 'bg-rose-500' },
-      ];
+      const breakdown = ([
+        ['Skills evidence', 'keywords', 30], ['Experience evidence', 'experience', 25],
+        ['Text length', 'formatting', 15], ['Section completeness', 'completeness', 15],
+        ['Text readability', 'readability', 15]
+      ] as const).map(([label, key, weight]) => {
+        const value = scored.breakdown[key];
+        return {label, value, weight, color: value >= 75 ? 'text-emerald-600' : 'text-amber-500', barColor: value >= 75 ? 'bg-emerald-500' : 'bg-amber-500'};
+      });
 
       const result = {
         score: scored.score,
         breakdown,
         tips: scored.improvements,
         aiFeedback,
-        jobs: DUMMY_JOBS,
         originalScored: scored
       };
 
@@ -919,7 +915,7 @@ export default function ATSScorePage() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
                       
                       <div className="p-5 rounded-2xl bg-slate-50 border border-slate-100 flex items-start gap-4">
-                        {scoreData.originalScored.breakdown.readability >= 150 ? (
+                        {scoreData.originalScored.breakdown.readability >= 75 ? (
                           <span className="text-[10px] font-black uppercase text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-100 shrink-0">
                             ✅ Excellent
                           </span>
@@ -994,7 +990,7 @@ export default function ATSScorePage() {
               <AIFeedbackPanel feedback={scoreData.aiFeedback} />
 
               {/* INTEGRATE JOB MATCHES FROM ADZUNA NETWORKS */}
-              <JobMatches jobs={scoreData.jobs} />
+              
 
               {/* 6. HOW TO IMPROVE YOUR ATS SCORE (KNOWLEDGE CARDS) */}
               <section className="space-y-8 text-center pt-8">
