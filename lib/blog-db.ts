@@ -27,6 +27,7 @@ export const BLOG_POSTS_DB: Record<string, BlogPost> = {
     icon: '📘',
     intro: 'Writing a resume as a fresher can be challenging when you have limited or no formal work experience. However, recruiters hiring for entry-level roles do not expect a decades-long career history. Instead, they look for strong foundations, academic performance, high-quality projects, and a proactive attitude. This guide will help you craft a resume that highlights your potential.',
     sections: [
+      {"title":"Fresher resume example","content":"Fictional example: B.Com graduate; Education: B.Com, 2026; Skills: Excel and bookkeeping; Project: prepared a sample ledger and reconciled entries. Replace every detail with your own. One page is a useful starting point, not a requirement."},
       {
         title: '1. Structuring Your Resume for Maximum Impact',
         content: 'Since your work history is limited, lead with your strongest assets: Education, Technical/Professional Skills, and Projects. Keep your contact details (Email, Phone, GitHub, and LinkedIn links) at the absolute top of the page in a clean, uncluttered format. Use a single-page reverse-chronological layout for best results.'
@@ -41,8 +42,8 @@ export const BLOG_POSTS_DB: Record<string, BlogPost> = {
       }
     ],
     faqs: [
-      { q: 'Should freshers include high school marks?', a: 'Yes, for entry-level hiring drives in India, recruiters frequently use Class 10th and 12th marks as initial screening cutoffs (often requiring at least 60%).' },
-      { q: 'How long should a fresher resume be?', a: 'Strictly one page. Keep spacing comfortable and focus on high-impact projects.' }
+      { q: 'Should freshers include high school marks?', a: 'Include school marks when the vacancy requests them. Eligibility varies by employer and program.' },
+      { q: 'How long should a fresher resume be?', a: 'One page is a useful starting point; use more space if relevant evidence requires it.' }
     ],
     keyKeywords: ['Fresher Resume', 'BTech Projects', 'CGPA Formatting', 'STAR Method', 'Graduates Guide']
   },
@@ -58,6 +59,7 @@ export const BLOG_POSTS_DB: Record<string, BlogPost> = {
     icon: '📘',
     intro: 'Recruiting portals in 2026 handle higher volumes than ever before. To keep up, multi-national companies use advanced resume parsers that read and convert your document to plain text logs. Selecting the wrong format can instantly result in corrupted data and automated rejection. Here is how to construct a robust layout.',
     sections: [
+      {"title":"Compare layouts","content":"For a candidate with three years of work, list the latest role first. For a career changer, add a short relevant skills summary before chronological work history. Export and copy text to check reading order."},
       {
         title: '1. Why the Single-Column Layout is King',
         content: 'Multi-column grids, embedded tables, and graphical sidebars look flashy, but they confuse older and modern OCR parser tools. A single-column, top-to-bottom layout ensures text streams read in a logical sequence, preventing mismatched job coordinates.'
@@ -89,6 +91,7 @@ export const BLOG_POSTS_DB: Record<string, BlogPost> = {
     icon: '📘',
     intro: 'When recruiters search for candidates, they filter profiles using specific boolean search strings composed of technical and domain terms. Ensuring your resume includes these core keywords makes you visible in candidate searches. Let\'s review how to perform keyword mapping.',
     sections: [
+      {"title":"Worked keyword match","content":"A vacancy asks for Excel, reconciliation and accounts payable. If you have Excel and reconciliation experience, demonstrate both with real examples. Do not add accounts payable unless you have that skill."},
       {
         title: '1. Finding Keywords in the Job Description',
         content: 'Read your target job requirements closely. Identify repeated technical methodologies (e.g., "React.js", "Jest testing", "REST APIs"). These are key candidate qualifiers. Create a distinct, categorized "Technical Skills" section for these terms.'
@@ -106,7 +109,7 @@ export const BLOG_POSTS_DB: Record<string, BlogPost> = {
       { q: 'Should I copy the job description exactly?', a: 'No, but you should use identical terminology for your skills (e.g., use "Python" instead of "Py scripting").' },
       { q: 'How many skills are optimal?', a: 'Aim for 10-15 highly relevant skills split into category tags (e.g., Languages, Tools, Frameworks).' }
     ],
-    keyKeywords: ['Resume Keywords', 'Technical Skills List', 'Boolean Searching', 'Job Description Mapping', 'ATS Filter Bypass']
+    keyKeywords: ['Resume Keywords', 'Technical Skills List', 'Boolean Searching', 'Job Description Mapping', 'Resume relevance']
   },
   'professional-summary-examples': {
     slug: 'professional-summary-examples',
@@ -120,6 +123,7 @@ export const BLOG_POSTS_DB: Record<string, BlogPost> = {
     icon: '📘',
     intro: 'Your professional summary occupies the premium visual real estate at the very top of your document. It is your dynamic elevator pitch—answering who you are, what you bring to the table, and your notable achievements. Learn to keep it precise and punchy.',
     sections: [
+      {"title":"Role-specific summaries","content":"Fictional examples: Nurse: Registered nurse with clinical placement experience in patient observations and documentation. Accountant: Commerce graduate with coursework in ledger reconciliation and spreadsheet reporting. Adapt only truthful details."},
       {
         title: '1. The 3-Sentence Bulletproof Formula',
         content: 'Sentence 1: Start with your key professional title, years of tenure, and primary specialty. Sentence 2: Highlight your biggest accomplishment or commercial skill. Sentence 3: State your immediate team contribution or career objective.'
@@ -142,7 +146,7 @@ export const BLOG_POSTS_DB: Record<string, BlogPost> = {
     slug: 'ats-optimization-guide',
     title: 'ATS Optimization Guide',
     metaTitle: 'Step-by-Step ATS Optimization Guide 2026 | FreeResume',
-    metaDesc: 'Learn the exact science of bypassing automated hiring software. Standardize headers, eliminate visual clutter, and maximize indexing potential.',
+    metaDesc: 'Learn practical ways to improve resume text readability. Standardize headers, eliminate visual clutter, and maximize indexing potential.',
     description: 'Improve compatibility with applicant tracking systems. Read detailed strategies on parsing parameters.',
     category: 'ATS Optimization',
     readTime: '7 min read',
@@ -150,6 +154,7 @@ export const BLOG_POSTS_DB: Record<string, BlogPost> = {
     icon: '📘',
     intro: 'Large recruitment operations process millions of applicant documents using automated platform parsers. Understanding the technical mechanics of parser tools helps you optimize your layout and content for maximum compatibility. Here is the step-by-step checklist.',
     sections: [
+      {"title":"Check extracted text","content":"Copy the PDF text into a plain text editor. Verify names, dates and headings in order. Follow the employer file format instructions. FreeResume scores are local heuristics, not a commercial ATS result."},
       {
         title: '1. Standardize Section Headings',
         content: 'Use simple, recognizable headings like "Education", "Work Experience", and "Projects". Do not get creative with names like "My Journey" or "Adventures", as parsers might fail to categorize these sections properly.'
@@ -180,6 +185,7 @@ export const BLOG_POSTS_DB: Record<string, BlogPost> = {
     icon: '📘',
     intro: 'Passing applicant tracking algorithms is only the first step. To land the job, you must turn your interview opportunity into a formal offer. This guide provides actionable advice on preparing for both technical coding and behavioural interview rounds.',
     sections: [
+      {"title":"Practice an answer","content":"Fictional STAR example: A team assignment had duplicate records. I was asked to clean the dataset. I identified duplicate IDs and documented the cleanup rules. The team used the cleaned file for its report. Replace with your actual experience."},
       {
         title: '1. Answering Behavioral Questions with STAR',
         content: 'When answering situational questions like "Tell me about a time you faced a challenge," structure your response using the STAR method: Situation (10%), Task (10%), Action (60%), and Result (20%). Focus your response on your personal contributions.'

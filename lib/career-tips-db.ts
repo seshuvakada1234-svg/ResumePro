@@ -20,144 +20,783 @@ export interface CareerTip {
 
 export const CAREER_TIPS_DB: Record<string, CareerTip> = {
   "ats-compatibility": {
-    slug: "ats-compatibility",
-    title: "The Ultimate 2026 ATS Compatibility Master Checklist",
-    metaTitle: "Ultimate ATS Compatibility Checklist 2026 | FreeResume.dev",
-    metaDesc: "Ensure your resume passes HR software. Our complete 2026 ATS Compatibility Checklist covers margins, file formats, font selections, and keyword density.",
-    description: "Prepare an outstanding application that scores on top of HR platforms. Learn the algorithms, reading rules, and scanning limits.",
-    category: "ATS Optimization",
-    readTime: "8 mins read",
-    date: "May 29, 2026",
-    intro: "Modern recruiting relies heavily on automation. When you upload your resume, an Applicant Tracking System (ATS) reads, ranks, and filters your qualifications. To score highly, your document must meet specific parameters. This checklist provides a direct guide to aligning your resume structure with common corporate HR systems.",
-    section1Title: "1. File Formats: PDF vs. Web Text Logs",
-    section1Content: "Many candidates ask if Word documents are better than PDF. Historically, old ATS systems struggled with PDF fonts. In 2026, modern platforms read text-based PDFs flawlessly. The key is ensuring your PDF is text-searchable—never upload a scanned flat image. FreeResume.dev exports vector text PDFs supporting easy parsing.",
-    section2Title: "2. Visual Layout Restrictions and Margin Scopes",
-    section2Content: "Complex graphic styles, timelines, tables, and sidebars present severe sorting issues for simple parser filters. Move contact information directly to the top. Stick to standard 1-inch margins and clear, linear section lines. Separate your experience, skills, and education blocks clearly so the software understands where sections begin.",
-    section3Title: "3. Keyword Densities and Smart Skill Integration",
-    section3Content: "Do not list keywords in massive, unreadable blocks at the bottom of the page. This is called 'keyword stuffing' and is often penalized. Instead, weave high-priority hard skills under related experience bullet points, using the STAR method (Situation, Task, Action, Result) to state your accomplishments.",
-    faqs: [
-      { q: "Can an ATS read resume tables?", a: "Most older parsers ignore table content or merge cell texts horizontally, disrupting the reading order. Avoid tables entirely." },
-      { q: "Is a double-column layout safe?", a: "Single-column layouts are significantly safer. They guarantee a top-to-bottom reading path with zero sequence confusion." }
+    "slug": "ats-compatibility",
+    "title": "ATS compatibility checklist",
+    "metaTitle": "ATS compatibility checklist | FreeResume",
+    "metaDesc": "Copy the exported PDF text into a plain text editor and check the order of names, dates and headings.",
+    "description": "Use the employer's requested file type. A searchable PDF is not proof of compatibility with every parser.",
+    "category": "ATS Optimization",
+    "readTime": "2 min read",
+    "date": "December 16, 2026",
+    "intro": "Copy the exported PDF text into a plain text editor and check the order of names, dates and headings.",
+    "section1Title": "Start with the requirements",
+    "section1Content": "Copy the exported PDF text into a plain text editor and check the order of names, dates and headings.",
+    "section2Title": "Apply it to your resume or preparation",
+    "section2Content": "Use the employer's requested file type. A searchable PDF is not proof of compatibility with every parser.",
+    "section3Title": "Check your work",
+    "section3Content": "If text is missing, export again using a simpler layout and compare the extracted text.",
+    "faqs": [
+      {
+        "q": "What should I verify before applying?",
+        "a": "If text is missing, export again using a simpler layout and compare the extracted text."
+      }
     ],
-    keyKeywords: ["ATS templates", "parsing logic", "word document comparison", "unreadable layout", "fresher resume formatting", "ranking systems"]
+    "keyKeywords": [
+      "ATS compatibility checklist"
+    ]
   },
   "best-resume-fonts": {
-    slug: "best-resume-fonts",
-    title: "Best ATS Resume Fonts to Use in 2026 (Tested)",
-    metaTitle: "Best ATS Resume Fonts for Indian Students 2026 | FreeResume",
-    metaDesc: "Find the safest, professional ATS resume fonts. Discover why clean sans-serif families like Inter, Arial, and Roboto are best, and what sizes fit.",
-    description: "A complete guide to typography choice, tracking, hierarchy, and font settings for professional candidate documents.",
-    category: "Formatting & Layout",
-    readTime: "6 mins read",
-    date: "May 28, 2026",
-    intro: "Typography acts as the main voice of your resume. Stately, elegant fonts convey visual professionalism, while poor, messy fonts ruin your chances immediately. Let's look at the top fonts tested specifically against computerized parsing systems and human hiring managers.",
-    section1Title: "1. The Hierarchy Golden Rules: Sizing Structure",
-    section1Content: "Maintain a strict visual sizing scale across your document: Headings should be styled between 14px to 16px, with body bullet texts kept between 10px to 11px. This guides reader focus, ensures neat line density, and keeps your entire resume to a clean single page.",
-    section2Title: "2. Best Sans-Serif Fonts (ATS Approved)",
-    section2Content: "Sans-serif typographies are much easier for both parsers and human eyes to read. Highly recommended options include Inter (standard on FreeResume.dev), Roboto, Helvetica, Arial, and Calibri. They are legible on low-resolution mobile screens and keep character spacing crisp.",
-    section3Title: "3. Fonts to Avoid Completely",
-    section3Content: "Never use decorative, cursive, or highly stylized fonts like Comic Sans, Papyrus, or Impact. Additionally, avoid heavy serif fonts like Times New Roman if your layout is dense, as characters might bleed together during automated PDF scans.",
-    faqs: [
-      { q: "Is a serif font okay?", a: "Clean serifs like Georgia are acceptable, but modern sans-serifs are generally safer and establish a clean, contemporary layout." },
-      { q: "What spacing should I use?", a: "Maintain line spacing between 1.15 and 1.25. This balances readable negative space with layout compactness." }
+    "slug": "best-resume-fonts",
+    "title": "Readable resume fonts",
+    "metaTitle": "Readable resume fonts | FreeResume",
+    "metaDesc": "Start with Arial, Calibri or Georgia at about 10–12 points for body text.",
+    "description": "Use consistent heading sizes and avoid shrinking text just to fit one page.",
+    "category": "Formatting & Layout",
+    "readTime": "2 min read",
+    "date": "December 16, 2026",
+    "intro": "Start with Arial, Calibri or Georgia at about 10–12 points for body text.",
+    "section1Title": "Start with the requirements",
+    "section1Content": "Start with Arial, Calibri or Georgia at about 10–12 points for body text.",
+    "section2Title": "Apply it to your resume or preparation",
+    "section2Content": "Use consistent heading sizes and avoid shrinking text just to fit one page.",
+    "section3Title": "Check your work",
+    "section3Content": "Export and inspect at normal zoom; copy text to check that characters survive.",
+    "faqs": [
+      {
+        "q": "What should I verify before applying?",
+        "a": "Export and inspect at normal zoom; copy text to check that characters survive."
+      }
     ],
-    keyKeywords: ["Inter font", "text tracking", "sans-serif families", "font size requirements", "text density guidelines"]
+    "keyKeywords": [
+      "Readable resume fonts"
+    ]
   },
   "describe-projects": {
-    slug: "describe-projects",
-    title: "How to Describe B.Tech Projects on Your Resume",
-    metaTitle: "Describe BTech Projects on Resume for Freshers | Guide",
-    metaDesc: "Learn how to write impressive descriptions for your college projects. Use the STAR methodology and action verbs to highlight your development skills.",
-    description: "Maximize your project descriptions. Turn basic code assignments into highly professional, results-oriented achievements.",
-    category: "Career Guidance",
-    readTime: "7 mins read",
-    date: "May 27, 2026",
-    intro: "For fresher candidates—especially engineering students with limited work experience—well-detailed academic and personal projects are your best asset. They bridge the gap between classroom exercises and job-ready development skills. Let's look at how to highlight them effectively.",
-    section1Title: "1. Write Using the STAR Framework",
-    section1Content: "Never just write what your project does. Frame it through the STAR format: State the Situation (what was the challenge?), define the Task (what needed building?), detail your Action (which programming structures did you write?), and present the Result (quantify the outcomes simply).",
-    section2Title: "2. Name Your Technologies Clearly",
-    section2Content: "Instead of writing a generic list of technologies at the end of your resume, state the exact tech stack utilized directly next to your project title (e.g., 'Core Platform (Node.js, Express, MongoDB)'). This helps ATS algorithms associate your skills with practical applications.",
-    section3Title: "3. Quantify Project Outcomes",
-    section3Content: "Convert vague descriptions into numeric milestones. Replace 'made the website loading faster' with 'Optimized image loading assets to reduce global page load delays by 35%.' Numbers prove your focus on performance and business outcomes.",
-    faqs: [
-      { q: "Can I list group projects?", a: "Yes. Simply define your specific contributions to the team (e.g., 'Engineered the backend database models')." },
-      { q: "How many projects should I list?", a: "For freshers, 2 to 3 high-quality, fully functional projects are optimal for a single-page layout." }
+    "slug": "describe-projects",
+    "title": "Describe engineering projects",
+    "metaTitle": "Describe engineering projects | FreeResume",
+    "metaDesc": "State the problem, your own contribution and the tools you actually used.",
+    "description": "Example: Built a Python inventory script that imports CSV files and flags duplicate product IDs.",
+    "category": "Career Guidance",
+    "readTime": "2 min read",
+    "date": "December 16, 2026",
+    "intro": "State the problem, your own contribution and the tools you actually used.",
+    "section1Title": "Start with the requirements",
+    "section1Content": "State the problem, your own contribution and the tools you actually used.",
+    "section2Title": "Apply it to your resume or preparation",
+    "section2Content": "Example: Built a Python inventory script that imports CSV files and flags duplicate product IDs.",
+    "section3Title": "Check your work",
+    "section3Content": "Report measured results only; explain how you tested the project and link to permitted code.",
+    "faqs": [
+      {
+        "q": "What should I verify before applying?",
+        "a": "Report measured results only; explain how you tested the project and link to permitted code."
+      }
     ],
-    keyKeywords: ["STAR formula", "Tech Stack lists", "project achievements", "fresher portfolio items", "quantify outputs"]
+    "keyKeywords": [
+      "Describe engineering projects"
+    ]
   },
   "tcs-ninja-vs-digital": {
-    slug: "tcs-ninja-vs-digital",
-    title: "Drafting the Perfect Resume for TCS Ninja & Digital Sprints",
-    metaTitle: "TCS Ninja vs Digital Resume Preparation Guide 2026 | FreeResume",
-    metaDesc: "Ready for the TCS recruitment drive? Learn how to structure and optimize your resume to pass the TCS iON assessments and land Ninja or Digital roles.",
-    description: "Align your profile for Indian MNC recruitment. Get detailed templates, keyword guidelines, and direct interview tips.",
-    category: "Indian MNC Preparation",
-    readTime: "9 mins read",
-    date: "May 26, 2026",
-    intro: "Tata Consultancy Services (TCS) hires thousands of college graduates annually through their Ninja and Digital off-campus recruiting campaigns. Knowing exactly how their iON portal reads applicant profiles can help you secure an interview invitation.",
-    section1Title: "1. The Skill Sets Matrix Requirements",
-    section1Content: "TCS evaluation programs are highly algorithmic. Ninja profiles require solid foundations in C++, Java, or SQL. Digital candidates are tested on more advanced technologies: Cloud Infrastructure, Machine Learning, Advanced Python frameworks, or Enterprise Java architectures.",
-    section2Title: "2. TCS iON Keyword Alignment",
-    section2Content: "Your resume must match corresponding search tags. Include standard computer science keywords like Data Structures, DBMS, Object-Oriented Programming (OOPs), Software Engineering, and SDLC, integrating them directly into your skills profile.",
-    section3Title: "3. Academic Verification Columns",
-    section3Content: "TCS maintains strict academic eligibility criteria: zero active backlogs and a minimum 60% score (or CGPA of 6.0) across 10th, 12th, and B.Tech. Ensure you list these percentages clearly and accurately to avoid rejection during document reviews.",
-    faqs: [
-      { q: "What is the CGPA cutoff for Digital roles?", a: "While the official criteria is 60%, a higher CGPA (7.5+) combined with advanced project portfolios dramatically improves your chances of being shortlisted for the top tier." }
+    "slug": "tcs-ninja-vs-digital",
+    "title": "Prepare for TCS recruitment",
+    "metaTitle": "Prepare for TCS recruitment | FreeResume",
+    "metaDesc": "Read the current official recruitment notice for eligibility and assessment details.",
+    "description": "Select projects demonstrating the skills requested in that notice; explain your own code and tests.",
+    "category": "Indian MNC Preparation",
+    "readTime": "2 min read",
+    "date": "December 16, 2026",
+    "intro": "Read the current official recruitment notice for eligibility and assessment details.",
+    "section1Title": "Start with the requirements",
+    "section1Content": "Read the current official recruitment notice for eligibility and assessment details.",
+    "section2Title": "Apply it to your resume or preparation",
+    "section2Content": "Select projects demonstrating the skills requested in that notice; explain your own code and tests.",
+    "section3Title": "Check your work",
+    "section3Content": "Do not assume fixed CGPA thresholds or that a resume format guarantees selection.",
+    "faqs": [
+      {
+        "q": "What should I verify before applying?",
+        "a": "Do not assume fixed CGPA thresholds or that a resume format guarantees selection."
+      }
     ],
-    keyKeywords: ["TCS iON scanner", "Ninja preparation", "Digital competencies", "CGPA cutoffs", "fresher MNC resumes", "eligibility checks"]
+    "keyKeywords": [
+      "Prepare for TCS recruitment"
+    ]
+  },
+  "bcom-resume-guide": {
+    "slug": "bcom-resume-guide",
+    "title": "B.Com resume for finance roles",
+    "metaTitle": "B.Com resume for finance roles | FreeResume",
+    "metaDesc": "List relevant accounting coursework and spreadsheet skills you can demonstrate.",
+    "description": "Example: Reconciled a fictional ledger against bank entries in an academic exercise.",
+    "category": "Career Guidance",
+    "readTime": "2 min read",
+    "date": "December 16, 2026",
+    "intro": "List relevant accounting coursework and spreadsheet skills you can demonstrate.",
+    "section1Title": "Start with the requirements",
+    "section1Content": "List relevant accounting coursework and spreadsheet skills you can demonstrate.",
+    "section2Title": "Apply it to your resume or preparation",
+    "section2Content": "Example: Reconciled a fictional ledger against bank entries in an academic exercise.",
+    "section3Title": "Check your work",
+    "section3Content": "Distinguish classroom simulations from employment and list actual qualifications.",
+    "faqs": [
+      {
+        "q": "What should I verify before applying?",
+        "a": "Distinguish classroom simulations from employment and list actual qualifications."
+      }
+    ],
+    "keyKeywords": [
+      "B.Com resume for finance roles"
+    ]
+  },
+  "accenture-fresher-sprint": {
+    "slug": "accenture-fresher-sprint",
+    "title": "Accenture fresher application preparation",
+    "metaTitle": "Accenture fresher application preparation | FreeResume",
+    "metaDesc": "Check the current vacancy and eligibility on the official careers site.",
+    "description": "Map each requested skill to coursework, internships or projects; omit skills you cannot demonstrate.",
+    "category": "Indian MNC Preparation",
+    "readTime": "2 min read",
+    "date": "December 16, 2026",
+    "intro": "Check the current vacancy and eligibility on the official careers site.",
+    "section1Title": "Start with the requirements",
+    "section1Content": "Check the current vacancy and eligibility on the official careers site.",
+    "section2Title": "Apply it to your resume or preparation",
+    "section2Content": "Map each requested skill to coursework, internships or projects; omit skills you cannot demonstrate.",
+    "section3Title": "Check your work",
+    "section3Content": "Prepare a short explanation of your contribution to a team project.",
+    "faqs": [
+      {
+        "q": "What should I verify before applying?",
+        "a": "Prepare a short explanation of your contribution to a team project."
+      }
+    ],
+    "keyKeywords": [
+      "Accenture fresher application preparation"
+    ]
+  },
+  "internship-writing-guide": {
+    "slug": "internship-writing-guide",
+    "title": "Describe internships",
+    "metaTitle": "Describe internships | FreeResume",
+    "metaDesc": "Record your role, organization, dates and actual responsibilities.",
+    "description": "Instead of Helped with reports, write Prepared weekly inventory summaries from spreadsheet records, if accurate.",
+    "category": "Career Guidance",
+    "readTime": "2 min read",
+    "date": "December 16, 2026",
+    "intro": "Record your role, organization, dates and actual responsibilities.",
+    "section1Title": "Start with the requirements",
+    "section1Content": "Record your role, organization, dates and actual responsibilities.",
+    "section2Title": "Apply it to your resume or preparation",
+    "section2Content": "Instead of Helped with reports, write Prepared weekly inventory summaries from spreadsheet records, if accurate.",
+    "section3Title": "Check your work",
+    "section3Content": "Do not disclose confidential client information or invent business outcomes.",
+    "faqs": [
+      {
+        "q": "What should I verify before applying?",
+        "a": "Do not disclose confidential client information or invent business outcomes."
+      }
+    ],
+    "keyKeywords": [
+      "Describe internships"
+    ]
+  },
+  "resume-objectives-freshers": {
+    "slug": "resume-objectives-freshers",
+    "title": "Resume objective examples for freshers",
+    "metaTitle": "Resume objective examples for freshers | FreeResume",
+    "metaDesc": "Name the target role and one relevant qualification in one or two sentences.",
+    "description": "Example: B.Com graduate seeking an accounts assistant role, with coursework in financial accounting and Excel.",
+    "category": "Formatting & Layout",
+    "readTime": "2 min read",
+    "date": "December 16, 2026",
+    "intro": "Name the target role and one relevant qualification in one or two sentences.",
+    "section1Title": "Start with the requirements",
+    "section1Content": "Name the target role and one relevant qualification in one or two sentences.",
+    "section2Title": "Apply it to your resume or preparation",
+    "section2Content": "Example: B.Com graduate seeking an accounts assistant role, with coursework in financial accounting and Excel.",
+    "section3Title": "Check your work",
+    "section3Content": "For engineering: Graduate seeking a junior testing role, with experience writing test cases for a college project.",
+    "faqs": [
+      {
+        "q": "What should I verify before applying?",
+        "a": "For engineering: Graduate seeking a junior testing role, with experience writing test cases for a college project."
+      }
+    ],
+    "keyKeywords": [
+      "Resume objective examples for freshers"
+    ]
+  },
+  "technical-skills-guide": {
+    "slug": "technical-skills-guide",
+    "title": "Organize technical skills",
+    "metaTitle": "Organize technical skills | FreeResume",
+    "metaDesc": "Group skills into languages, tools and domain methods relevant to the vacancy.",
+    "description": "Example: Languages: Python and SQL; Tools: Git and Excel; Methods: data cleaning.",
+    "category": "Formatting & Layout",
+    "readTime": "2 min read",
+    "date": "December 16, 2026",
+    "intro": "Group skills into languages, tools and domain methods relevant to the vacancy.",
+    "section1Title": "Start with the requirements",
+    "section1Content": "Group skills into languages, tools and domain methods relevant to the vacancy.",
+    "section2Title": "Apply it to your resume or preparation",
+    "section2Content": "Example: Languages: Python and SQL; Tools: Git and Excel; Methods: data cleaning.",
+    "section3Title": "Check your work",
+    "section3Content": "Remove skills you cannot explain and show evidence in a project or work bullet.",
+    "faqs": [
+      {
+        "q": "What should I verify before applying?",
+        "a": "Remove skills you cannot explain and show evidence in a project or work bullet."
+      }
+    ],
+    "keyKeywords": [
+      "Organize technical skills"
+    ]
+  },
+  "action-verbs-list": {
+    "slug": "action-verbs-list",
+    "title": "Action verbs for resume bullets",
+    "metaTitle": "Action verbs for resume bullets | FreeResume",
+    "metaDesc": "Choose verbs that describe your actual contribution: prepared, reconciled, taught, tested, documented.",
+    "description": "Replace Worked on testing with Executed regression test cases and recorded defects, if true.",
+    "category": "Formatting & Layout",
+    "readTime": "2 min read",
+    "date": "December 16, 2026",
+    "intro": "Choose verbs that describe your actual contribution: prepared, reconciled, taught, tested, documented.",
+    "section1Title": "Start with the requirements",
+    "section1Content": "Choose verbs that describe your actual contribution: prepared, reconciled, taught, tested, documented.",
+    "section2Title": "Apply it to your resume or preparation",
+    "section2Content": "Replace Worked on testing with Executed regression test cases and recorded defects, if true.",
+    "section3Title": "Check your work",
+    "section3Content": "Avoid using Led or Managed for work where you only assisted.",
+    "faqs": [
+      {
+        "q": "What should I verify before applying?",
+        "a": "Avoid using Led or Managed for work where you only assisted."
+      }
+    ],
+    "keyKeywords": [
+      "Action verbs for resume bullets"
+    ]
+  },
+  "cover-letter-freshers": {
+    "slug": "cover-letter-freshers",
+    "title": "Cover letter for graduates",
+    "metaTitle": "Cover letter for graduates | FreeResume",
+    "metaDesc": "Open with the exact vacancy and why your background fits.",
+    "description": "Use one paragraph describing a relevant project or internship and your contribution.",
+    "category": "Career Guidance",
+    "readTime": "2 min read",
+    "date": "December 16, 2026",
+    "intro": "Open with the exact vacancy and why your background fits.",
+    "section1Title": "Start with the requirements",
+    "section1Content": "Open with the exact vacancy and why your background fits.",
+    "section2Title": "Apply it to your resume or preparation",
+    "section2Content": "Use one paragraph describing a relevant project or internship and your contribution.",
+    "section3Title": "Check your work",
+    "section3Content": "Close with availability and thanks; keep the letter concise and personalize it.",
+    "faqs": [
+      {
+        "q": "What should I verify before applying?",
+        "a": "Close with availability and thanks; keep the letter concise and personalize it."
+      }
+    ],
+    "keyKeywords": [
+      "Cover letter for graduates"
+    ]
+  },
+  "wipro-elite-nth": {
+    "slug": "wipro-elite-nth",
+    "title": "Wipro graduate recruitment preparation",
+    "metaTitle": "Wipro graduate recruitment preparation | FreeResume",
+    "metaDesc": "Confirm whether the program is currently accepting applications through official channels.",
+    "description": "Prepare examples of problem solving and relevant coursework based on the published vacancy.",
+    "category": "Indian MNC Preparation",
+    "readTime": "2 min read",
+    "date": "December 16, 2026",
+    "intro": "Confirm whether the program is currently accepting applications through official channels.",
+    "section1Title": "Start with the requirements",
+    "section1Content": "Confirm whether the program is currently accepting applications through official channels.",
+    "section2Title": "Apply it to your resume or preparation",
+    "section2Content": "Prepare examples of problem solving and relevant coursework based on the published vacancy.",
+    "section3Title": "Check your work",
+    "section3Content": "Check eligibility and documents before submitting; requirements can change.",
+    "faqs": [
+      {
+        "q": "What should I verify before applying?",
+        "a": "Check eligibility and documents before submitting; requirements can change."
+      }
+    ],
+    "keyKeywords": [
+      "Wipro graduate recruitment preparation"
+    ]
+  },
+  "off-campus-placement-strategy": {
+    "slug": "off-campus-placement-strategy",
+    "title": "Off-campus job search",
+    "metaTitle": "Off-campus job search | FreeResume",
+    "metaDesc": "Maintain a tracker with employer, vacancy URL, date, application status and follow-up.",
+    "description": "Apply through official careers pages and tailor your resume to each genuine opening.",
+    "category": "Career Guidance",
+    "readTime": "2 min read",
+    "date": "December 16, 2026",
+    "intro": "Maintain a tracker with employer, vacancy URL, date, application status and follow-up.",
+    "section1Title": "Start with the requirements",
+    "section1Content": "Maintain a tracker with employer, vacancy URL, date, application status and follow-up.",
+    "section2Title": "Apply it to your resume or preparation",
+    "section2Content": "Apply through official careers pages and tailor your resume to each genuine opening.",
+    "section3Title": "Check your work",
+    "section3Content": "Avoid recruiters demanding advance payment and never share banking credentials.",
+    "faqs": [
+      {
+        "q": "What should I verify before applying?",
+        "a": "Avoid recruiters demanding advance payment and never share banking credentials."
+      }
+    ],
+    "keyKeywords": [
+      "Off-campus job search"
+    ]
+  },
+  "linkedin-profile-optimization": {
+    "slug": "linkedin-profile-optimization",
+    "title": "Improve your LinkedIn profile",
+    "metaTitle": "Improve your LinkedIn profile | FreeResume",
+    "metaDesc": "Write a headline identifying your actual role or target specialty.",
+    "description": "Add a project or work example with context and your own contribution.",
+    "category": "Career Guidance",
+    "readTime": "2 min read",
+    "date": "December 16, 2026",
+    "intro": "Write a headline identifying your actual role or target specialty.",
+    "section1Title": "Start with the requirements",
+    "section1Content": "Write a headline identifying your actual role or target specialty.",
+    "section2Title": "Apply it to your resume or preparation",
+    "section2Content": "Add a project or work example with context and your own contribution.",
+    "section3Title": "Check your work",
+    "section3Content": "Keep dates consistent with your resume and review public visibility settings.",
+    "faqs": [
+      {
+        "q": "What should I verify before applying?",
+        "a": "Keep dates consistent with your resume and review public visibility settings."
+      }
+    ],
+    "keyKeywords": [
+      "Improve your LinkedIn profile"
+    ]
+  },
+  "software-engineer-portfolio": {
+    "slug": "software-engineer-portfolio",
+    "title": "Build a developer portfolio",
+    "metaTitle": "Build a developer portfolio | FreeResume",
+    "metaDesc": "Choose two projects that demonstrate different relevant abilities.",
+    "description": "For each, include a README, setup instructions, screenshots and known limitations.",
+    "category": "Career Guidance",
+    "readTime": "2 min read",
+    "date": "December 16, 2026",
+    "intro": "Choose two projects that demonstrate different relevant abilities.",
+    "section1Title": "Start with the requirements",
+    "section1Content": "Choose two projects that demonstrate different relevant abilities.",
+    "section2Title": "Apply it to your resume or preparation",
+    "section2Content": "For each, include a README, setup instructions, screenshots and known limitations.",
+    "section3Title": "Check your work",
+    "section3Content": "Remove credentials and private client code before publishing.",
+    "faqs": [
+      {
+        "q": "What should I verify before applying?",
+        "a": "Remove credentials and private client code before publishing."
+      }
+    ],
+    "keyKeywords": [
+      "Build a developer portfolio"
+    ]
+  },
+  "resume-mistakes-to-avoid": {
+    "slug": "resume-mistakes-to-avoid",
+    "title": "Common resume mistakes",
+    "metaTitle": "Common resume mistakes | FreeResume",
+    "metaDesc": "Check contact details, inconsistent dates, spelling and broken links.",
+    "description": "Replace unsupported claims with concrete responsibilities and truthful outcomes.",
+    "category": "Formatting & Layout",
+    "readTime": "2 min read",
+    "date": "December 16, 2026",
+    "intro": "Check contact details, inconsistent dates, spelling and broken links.",
+    "section1Title": "Start with the requirements",
+    "section1Content": "Check contact details, inconsistent dates, spelling and broken links.",
+    "section2Title": "Apply it to your resume or preparation",
+    "section2Content": "Replace unsupported claims with concrete responsibilities and truthful outcomes.",
+    "section3Title": "Check your work",
+    "section3Content": "Export the final file and verify its reading order and the employer's requested format.",
+    "faqs": [
+      {
+        "q": "What should I verify before applying?",
+        "a": "Export the final file and verify its reading order and the employer's requested format."
+      }
+    ],
+    "keyKeywords": [
+      "Common resume mistakes"
+    ]
+  },
+  "technical-interview-prep": {
+    "slug": "technical-interview-prep",
+    "title": "Technical interview preparation",
+    "metaTitle": "Technical interview preparation | FreeResume",
+    "metaDesc": "Practice explaining a solution before writing code and state assumptions.",
+    "description": "For a search problem, compare a linear scan with a sorted-data approach and discuss complexity.",
+    "category": "Career Guidance",
+    "readTime": "2 min read",
+    "date": "December 16, 2026",
+    "intro": "Practice explaining a solution before writing code and state assumptions.",
+    "section1Title": "Start with the requirements",
+    "section1Content": "Practice explaining a solution before writing code and state assumptions.",
+    "section2Title": "Apply it to your resume or preparation",
+    "section2Content": "For a search problem, compare a linear scan with a sorted-data approach and discuss complexity.",
+    "section3Title": "Check your work",
+    "section3Content": "Test empty input, duplicates and boundary cases; explain tradeoffs rather than memorizing answers.",
+    "faqs": [
+      {
+        "q": "What should I verify before applying?",
+        "a": "Test empty input, duplicates and boundary cases; explain tradeoffs rather than memorizing answers."
+      }
+    ],
+    "keyKeywords": [
+      "Technical interview preparation"
+    ]
+  },
+  "resume-with-no-experience": {
+    "slug": "resume-with-no-experience",
+    "title": "Resume without work experience",
+    "metaTitle": "Resume without work experience | FreeResume",
+    "metaDesc": "Use education, coursework, volunteering and personal projects as evidence.",
+    "description": "Example: Organized a college event registration spreadsheet and checked duplicate entries.",
+    "category": "Formatting & Layout",
+    "readTime": "2 min read",
+    "date": "December 16, 2026",
+    "intro": "Use education, coursework, volunteering and personal projects as evidence.",
+    "section1Title": "Start with the requirements",
+    "section1Content": "Use education, coursework, volunteering and personal projects as evidence.",
+    "section2Title": "Apply it to your resume or preparation",
+    "section2Content": "Example: Organized a college event registration spreadsheet and checked duplicate entries.",
+    "section3Title": "Check your work",
+    "section3Content": "Label unpaid or academic activities accurately instead of inventing employment.",
+    "faqs": [
+      {
+        "q": "What should I verify before applying?",
+        "a": "Label unpaid or academic activities accurately instead of inventing employment."
+      }
+    ],
+    "keyKeywords": [
+      "Resume without work experience"
+    ]
+  },
+  "cgpa-formatting-guide": {
+    "slug": "cgpa-formatting-guide",
+    "title": "Present academic scores",
+    "metaTitle": "Present academic scores | FreeResume",
+    "metaDesc": "Use the scale shown on your transcript, such as 8.1/10.",
+    "description": "Convert to percentages only using an official institution rule when required.",
+    "category": "Formatting & Layout",
+    "readTime": "2 min read",
+    "date": "December 16, 2026",
+    "intro": "Use the scale shown on your transcript, such as 8.1/10.",
+    "section1Title": "Start with the requirements",
+    "section1Content": "Use the scale shown on your transcript, such as 8.1/10.",
+    "section2Title": "Apply it to your resume or preparation",
+    "section2Content": "Convert to percentages only using an official institution rule when required.",
+    "section3Title": "Check your work",
+    "section3Content": "Include school marks only when relevant or requested; do not round to meet eligibility.",
+    "faqs": [
+      {
+        "q": "What should I verify before applying?",
+        "a": "Include school marks only when relevant or requested; do not round to meet eligibility."
+      }
+    ],
+    "keyKeywords": [
+      "Present academic scores"
+    ]
+  },
+  "non-tech-roles-engineers": {
+    "slug": "non-tech-roles-engineers",
+    "title": "Non-technical roles for engineers",
+    "metaTitle": "Non-technical roles for engineers | FreeResume",
+    "metaDesc": "Explore operations, procurement, sales support and business analysis based on your interests.",
+    "description": "Translate project planning, documentation and stakeholder communication into relevant evidence.",
+    "category": "Career Guidance",
+    "readTime": "2 min read",
+    "date": "December 16, 2026",
+    "intro": "Explore operations, procurement, sales support and business analysis based on your interests.",
+    "section1Title": "Start with the requirements",
+    "section1Content": "Explore operations, procurement, sales support and business analysis based on your interests.",
+    "section2Title": "Apply it to your resume or preparation",
+    "section2Content": "Translate project planning, documentation and stakeholder communication into relevant evidence.",
+    "section3Title": "Check your work",
+    "section3Content": "Compare actual job descriptions and training requirements rather than assuming salary levels.",
+    "faqs": [
+      {
+        "q": "What should I verify before applying?",
+        "a": "Compare actual job descriptions and training requirements rather than assuming salary levels."
+      }
+    ],
+    "keyKeywords": [
+      "Non-technical roles for engineers"
+    ]
+  },
+  "certifications-indexing": {
+    "slug": "certifications-indexing",
+    "title": "Present professional certifications",
+    "metaTitle": "Present professional certifications | FreeResume",
+    "metaDesc": "List credential title, issuer and completion date; include expiry where relevant.",
+    "description": "Add a verification link only when public and appropriate.",
+    "category": "ATS Optimization",
+    "readTime": "2 min read",
+    "date": "December 16, 2026",
+    "intro": "List credential title, issuer and completion date; include expiry where relevant.",
+    "section1Title": "Start with the requirements",
+    "section1Content": "List credential title, issuer and completion date; include expiry where relevant.",
+    "section2Title": "Apply it to your resume or preparation",
+    "section2Content": "Add a verification link only when public and appropriate.",
+    "section3Title": "Check your work",
+    "section3Content": "Distinguish completed credentials from courses in progress and avoid claiming certification from attendance alone.",
+    "faqs": [
+      {
+        "q": "What should I verify before applying?",
+        "a": "Distinguish completed credentials from courses in progress and avoid claiming certification from attendance alone."
+      }
+    ],
+    "keyKeywords": [
+      "Present professional certifications"
+    ]
+  },
+  "startup-resume-styling": {
+    "slug": "startup-resume-styling",
+    "title": "Resume for startup roles",
+    "metaTitle": "Resume for startup roles | FreeResume",
+    "metaDesc": "Read the vacancy to identify the team's immediate needs.",
+    "description": "Describe examples of handling ambiguity, delivering work or learning a tool independently.",
+    "category": "Formatting & Layout",
+    "readTime": "2 min read",
+    "date": "December 16, 2026",
+    "intro": "Read the vacancy to identify the team's immediate needs.",
+    "section1Title": "Start with the requirements",
+    "section1Content": "Read the vacancy to identify the team's immediate needs.",
+    "section2Title": "Apply it to your resume or preparation",
+    "section2Content": "Describe examples of handling ambiguity, delivering work or learning a tool independently.",
+    "section3Title": "Check your work",
+    "section3Content": "Use a readable layout and avoid claiming ownership of team results you did not lead.",
+    "faqs": [
+      {
+        "q": "What should I verify before applying?",
+        "a": "Use a readable layout and avoid claiming ownership of team results you did not lead."
+      }
+    ],
+    "keyKeywords": [
+      "Resume for startup roles"
+    ]
+  },
+  "cold-emailing-recruiters": {
+    "slug": "cold-emailing-recruiters",
+    "title": "Contact recruiters professionally",
+    "metaTitle": "Contact recruiters professionally | FreeResume",
+    "metaDesc": "Use a public professional contact channel and a specific vacancy reference.",
+    "description": "Example: Hello, I am applying for the junior analyst opening. My coursework includes SQL and spreadsheet analysis. May I share my resume?",
+    "category": "Career Guidance",
+    "readTime": "2 min read",
+    "date": "December 16, 2026",
+    "intro": "Use a public professional contact channel and a specific vacancy reference.",
+    "section1Title": "Start with the requirements",
+    "section1Content": "Use a public professional contact channel and a specific vacancy reference.",
+    "section2Title": "Apply it to your resume or preparation",
+    "section2Content": "Example: Hello, I am applying for the junior analyst opening. My coursework includes SQL and spreadsheet analysis. May I share my resume?",
+    "section3Title": "Check your work",
+    "section3Content": "Send one polite follow-up and respect opt-outs; avoid bulk unsolicited messages.",
+    "faqs": [
+      {
+        "q": "What should I verify before applying?",
+        "a": "Send one polite follow-up and respect opt-outs; avoid bulk unsolicited messages."
+      }
+    ],
+    "keyKeywords": [
+      "Contact recruiters professionally"
+    ]
+  },
+  "github-on-resumes": {
+    "slug": "github-on-resumes",
+    "title": "Show GitHub projects",
+    "metaTitle": "Show GitHub projects | FreeResume",
+    "metaDesc": "Pin relevant repositories and provide clear setup instructions.",
+    "description": "Describe your contributions, tests and known limitations in the README.",
+    "category": "ATS Optimization",
+    "readTime": "2 min read",
+    "date": "December 16, 2026",
+    "intro": "Pin relevant repositories and provide clear setup instructions.",
+    "section1Title": "Start with the requirements",
+    "section1Content": "Pin relevant repositories and provide clear setup instructions.",
+    "section2Title": "Apply it to your resume or preparation",
+    "section2Content": "Describe your contributions, tests and known limitations in the README.",
+    "section3Title": "Check your work",
+    "section3Content": "Check that links work and remove secrets, personal data and proprietary code.",
+    "faqs": [
+      {
+        "q": "What should I verify before applying?",
+        "a": "Check that links work and remove secrets, personal data and proprietary code."
+      }
+    ],
+    "keyKeywords": [
+      "Show GitHub projects"
+    ]
+  },
+  "mock-interview-strategies": {
+    "slug": "mock-interview-strategies",
+    "title": "Practice mock interviews",
+    "metaTitle": "Practice mock interviews | FreeResume",
+    "metaDesc": "Choose questions from the target job description and record a practice answer.",
+    "description": "Ask a partner to assess clarity, evidence and whether you answered the question.",
+    "category": "Career Guidance",
+    "readTime": "2 min read",
+    "date": "December 16, 2026",
+    "intro": "Choose questions from the target job description and record a practice answer.",
+    "section1Title": "Start with the requirements",
+    "section1Content": "Choose questions from the target job description and record a practice answer.",
+    "section2Title": "Apply it to your resume or preparation",
+    "section2Content": "Ask a partner to assess clarity, evidence and whether you answered the question.",
+    "section3Title": "Check your work",
+    "section3Content": "Repeat weak answers using a specific situation, action and outcome without memorizing a script.",
+    "faqs": [
+      {
+        "q": "What should I verify before applying?",
+        "a": "Repeat weak answers using a specific situation, action and outcome without memorizing a script."
+      }
+    ],
+    "keyKeywords": [
+      "Practice mock interviews"
+    ]
+  },
+  "career-options-mba": {
+    "slug": "career-options-mba",
+    "title": "Explore MBA career options",
+    "metaTitle": "Explore MBA career options | FreeResume",
+    "metaDesc": "Compare finance, marketing, operations and HR roles using current vacancies.",
+    "description": "Map coursework and internships to actual role requirements; build a relevant case study.",
+    "category": "Career Guidance",
+    "readTime": "2 min read",
+    "date": "December 16, 2026",
+    "intro": "Compare finance, marketing, operations and HR roles using current vacancies.",
+    "section1Title": "Start with the requirements",
+    "section1Content": "Compare finance, marketing, operations and HR roles using current vacancies.",
+    "section2Title": "Apply it to your resume or preparation",
+    "section2Content": "Map coursework and internships to actual role requirements; build a relevant case study.",
+    "section3Title": "Check your work",
+    "section3Content": "Research compensation by location, experience and employer rather than relying on universal salary claims.",
+    "faqs": [
+      {
+        "q": "What should I verify before applying?",
+        "a": "Research compensation by location, experience and employer rather than relying on universal salary claims."
+      }
+    ],
+    "keyKeywords": [
+      "Explore MBA career options"
+    ]
+  },
+  "civil-vs-corporate": {
+    "slug": "civil-vs-corporate",
+    "title": "Civil services versus corporate careers",
+    "metaTitle": "Civil services versus corporate careers | FreeResume",
+    "metaDesc": "Compare exam eligibility, preparation time, finances and personal interests.",
+    "description": "Create a realistic weekly study plan and a parallel employment plan if needed.",
+    "category": "Career Guidance",
+    "readTime": "2 min read",
+    "date": "December 16, 2026",
+    "intro": "Compare exam eligibility, preparation time, finances and personal interests.",
+    "section1Title": "Start with the requirements",
+    "section1Content": "Compare exam eligibility, preparation time, finances and personal interests.",
+    "section2Title": "Apply it to your resume or preparation",
+    "section2Content": "Create a realistic weekly study plan and a parallel employment plan if needed.",
+    "section3Title": "Check your work",
+    "section3Content": "Use official examination notices for deadlines and eligibility; neither path guarantees employment.",
+    "faqs": [
+      {
+        "q": "What should I verify before applying?",
+        "a": "Use official examination notices for deadlines and eligibility; neither path guarantees employment."
+      }
+    ],
+    "keyKeywords": [
+      "Civil services versus corporate careers"
+    ]
+  },
+  "ai-skills-influence": {
+    "slug": "ai-skills-influence",
+    "title": "Describe generative AI skills",
+    "metaTitle": "Describe generative AI skills | FreeResume",
+    "metaDesc": "Explain the task, tool and how you checked its output.",
+    "description": "Example: Used an AI assistant to draft test cases, then manually verified expected behavior.",
+    "category": "ATS Optimization",
+    "readTime": "2 min read",
+    "date": "December 16, 2026",
+    "intro": "Explain the task, tool and how you checked its output.",
+    "section1Title": "Start with the requirements",
+    "section1Content": "Explain the task, tool and how you checked its output.",
+    "section2Title": "Apply it to your resume or preparation",
+    "section2Content": "Example: Used an AI assistant to draft test cases, then manually verified expected behavior.",
+    "section3Title": "Check your work",
+    "section3Content": "Do not upload confidential information or claim AI-generated work as independently verified expertise.",
+    "faqs": [
+      {
+        "q": "What should I verify before applying?",
+        "a": "Do not upload confidential information or claim AI-generated work as independently verified expertise."
+      }
+    ],
+    "keyKeywords": [
+      "Describe generative AI skills"
+    ]
+  },
+  "reverse-chronological-standard": {
+    "slug": "reverse-chronological-standard",
+    "title": "Reverse-chronological resumes",
+    "metaTitle": "Reverse-chronological resumes | FreeResume",
+    "metaDesc": "List your latest relevant role first with employer, title and dates.",
+    "description": "Use consistent date formats and describe achievements under the correct role.",
+    "category": "Formatting & Layout",
+    "readTime": "2 min read",
+    "date": "December 16, 2026",
+    "intro": "List your latest relevant role first with employer, title and dates.",
+    "section1Title": "Start with the requirements",
+    "section1Content": "List your latest relevant role first with employer, title and dates.",
+    "section2Title": "Apply it to your resume or preparation",
+    "section2Content": "Use consistent date formats and describe achievements under the correct role.",
+    "section3Title": "Check your work",
+    "section3Content": "For career changes, add a concise relevant skills summary without hiding employment dates.",
+    "faqs": [
+      {
+        "q": "What should I verify before applying?",
+        "a": "For career changes, add a concise relevant skills summary without hiding employment dates."
+      }
+    ],
+    "keyKeywords": [
+      "Reverse-chronological resumes"
+    ]
+  },
+  "wipro-cognizant-comparison": {
+    "slug": "wipro-cognizant-comparison",
+    "title": "Prepare for Wipro and Cognizant applications",
+    "metaTitle": "Prepare for Wipro and Cognizant applications | FreeResume",
+    "metaDesc": "Compare current official job notices rather than assuming identical screening rules.",
+    "description": "Create separate resumes highlighting the genuine skills each vacancy requests.",
+    "category": "Indian MNC Preparation",
+    "readTime": "2 min read",
+    "date": "December 16, 2026",
+    "intro": "Compare current official job notices rather than assuming identical screening rules.",
+    "section1Title": "Start with the requirements",
+    "section1Content": "Compare current official job notices rather than assuming identical screening rules.",
+    "section2Title": "Apply it to your resume or preparation",
+    "section2Content": "Create separate resumes highlighting the genuine skills each vacancy requests.",
+    "section3Title": "Check your work",
+    "section3Content": "Check assessment instructions and eligibility directly with each employer.",
+    "faqs": [
+      {
+        "q": "What should I verify before applying?",
+        "a": "Check assessment instructions and eligibility directly with each employer."
+      }
+    ],
+    "keyKeywords": [
+      "Prepare for Wipro and Cognizant applications"
+    ]
   }
 };
-
-// Add 26 more content nodes algorithmically or via standard database models to reach 30 unique URLs
-const EXTRA_SLUGS: { slug: string; title: string; cat: CareerTip['category'] }[] = [
-  { slug: "bcom-resume-guide", title: "Comprehensive B.Com Resume Writing Guide for Finance Jobs", cat: "Career Guidance" },
-  { slug: "accenture-fresher-sprint", title: "Accenture India Fresher Recruitment Resume Blueprint", cat: "Indian MNC Preparation" },
-  { slug: "internship-writing-guide", title: "How to Detail Your Internships for High-Scoring Resumes", cat: "Career Guidance" },
-  { slug: "resume-objectives-freshers", title: "50+ Pro Resume Objective Examples for Freshers (All Fields)", cat: "Formatting & Layout" },
-  { slug: "technical-skills-guide", title: "Modern Categorized Technical Skills List for Freshers", cat: "Formatting & Layout" },
-  { slug: "action-verbs-list", title: "150 Action Verbs to Level Up Your Resume Impact", cat: "Formatting & Layout" },
-  { slug: "cover-letter-freshers", title: "Step-by-Step Cover Letter Writing Guide for Graduates", cat: "Career Guidance" },
-  { slug: "wipro-elite-nth", title: "Succeed at Wipro Elite National Talent Hunt Recruitment", cat: "Indian MNC Preparation" },
-  { slug: "off-campus-placement-strategy", title: "Off-Campus Placement Guide: Land Your First Corporate Job", cat: "Career Guidance" },
-  { slug: "linkedin-profile-optimization", title: "Optimizing Your LinkedIn Profile for HR Recruiters", cat: "Career Guidance" },
-  { slug: "software-engineer-portfolio", title: "How to Build a High-Trust Portfolio Site as a Developer", cat: "Career Guidance" },
-  { slug: "resume-mistakes-to-avoid", title: "25 Common Resume Mistakes Filtering Out Indian Freshers", cat: "Formatting & Layout" },
-  { slug: "technical-interview-prep", title: "Preparing for Technical Coding Reviews & Architecture Interviews", cat: "Career Guidance" },
-  { slug: "resume-with-no-experience", title: "How to Build a Rich Resume with Zero Work History", cat: "Formatting & Layout" },
-  { slug: "cgpa-formatting-guide", title: "Formatting and Highlighting CGPA and Academic Scores", cat: "Formatting & Layout" },
-  { slug: "non-tech-roles-engineers", title: "High-Paying Non-Technical Roles for Engineering Graduates", cat: "Career Guidance" },
-  { slug: "certifications-indexing", title: "Showcasing Professional Certifications for Higher ATS Rank", cat: "ATS Optimization" },
-  { slug: "startup-resume-styling", title: "How to Style Your Resume for Hyper-Growth Startups", cat: "Formatting & Layout" },
-  { slug: "cold-emailing-recruiters", title: "Cold Email Templates That Land Job Interviews", cat: "Career Guidance" },
-  { slug: "github-on-resumes", title: "Representing Git and GitHub Competence on Technical CVs", cat: "ATS Optimization" },
-  { slug: "mock-interview-strategies", title: "Using Mock Interviews to Build Career Communication Skills", cat: "Career Guidance" },
-  { slug: "career-options-mba", title: "Career Directions, Roles, and Salaries After Your MBA", cat: "Career Guidance" },
-  { slug: "civil-vs-corporate", title: "Civil Services Preparation vs Corporate Placement Strategies", cat: "Career Guidance" },
-  { slug: "ai-skills-influence", title: "How to Showcase Generative AI and Prompting Skills on Your CV", cat: "ATS Optimization" },
-  { slug: "reverse-chronological-standard", title: "Why Reverse-Chronological Layout Remains the Gold Standard", cat: "Formatting & Layout" },
-  { slug: "wipro-cognizant-comparison", title: "How Cognizant and Wipro Filter Engineering Resumes", cat: "Indian MNC Preparation" }
-];
-
-EXTRA_SLUGS.forEach(({ slug, title, cat }) => {
-  CAREER_TIPS_DB[slug] = {
-    slug,
-    title,
-    metaTitle: `${title} | FreeResume.dev Official`,
-    metaDesc: `Discover expert tips and templates detailing ${title}. Land interviews at premium firms inside India. 100% Free resource.`,
-    description: `Expert strategies, custom structures, action steps, and professional career advice detailing ${title}.`,
-    category: cat,
-    readTime: "7 mins read",
-    date: "May 25, 2026",
-    intro: `Landing your dream job requires strategic CV structuring. Let's look at the absolute best practices for ${title} to ensure your profile catches the attention of recruiters and hiring managers.`,
-    section1Title: `Underlying Strategic Approach to ${title}`,
-    section1Content: `When structuring your profile around ${title}, consistency and formatting are vital. Use standard line heights and avoid any complex graphic elements. Your experience bullet points must outline quantifiable achievements to present a clear picture of your competencies.`,
-    section2Title: "Step-by-Step Implementation Guides",
-    section2Content: "Identify the top 3 target keywords from your desired job posting. Integrate them directly into your project descriptions, educational histories, and core skills lists. This creates natural keyword distribution that stands out to computerized scanners.",
-    section3Title: "Maximizing Your Interview Callback Potential",
-    section3Content: "Align your resume to highlight your willingness to learn, adapt, and drive measurable value. Keep descriptions short, clear, and impactful, aiming to secure high response ratios across both online job boards and off-campus placements.",
-    faqs: [
-      { q: `Why is ${title} important for my career path?`, a: "It ensures your profile meets standard evaluation standards, raising your overall search ranking and callback ratios." }
-    ],
-    keyKeywords: ["ATS templates", `${slug} guide`, "recruiter preferences", "fresher placement tips", "CV alignments"]
-  };
-});

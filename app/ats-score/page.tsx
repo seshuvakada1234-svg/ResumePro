@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 
 // Imported local helpers & components
+import { matchJobDescription } from '@/lib/job-match';
 import { calculateATSScore } from '@/constants/atsScorer';
 import { generateAIFeedback } from '@/constants/generateAIFeedback';
 import { AIFeedbackPanel } from '@/components/AIFeedbackPanel';
@@ -182,6 +183,7 @@ export default function ATSScorePage() {
 
   // Core status state
   const [status, setStatus] = useState<'upload' | 'analyzing' | 'result'>('upload');
+  const [jobDescription, setJobDescription] = useState('');
   const [scoreData, setScoreData] = useState<any>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [analyzingStep, setAnalyzingStep] = useState<string>('Initializing...');
@@ -275,6 +277,7 @@ export default function ATSScorePage() {
         breakdown,
         tips: scored.improvements,
         aiFeedback,
+        jobMatch: matchJobDescription(extractedText, jobDescription),
         originalScored: scored
       };
 
@@ -403,6 +406,7 @@ export default function ATSScorePage() {
 
               {/* --- 3. ATS UPLOAD AREA --- */}
               <section className="max-w-4xl mx-auto px-4" ref={uploadAreaRef} id="ats-drag-drop-anchor">
+                <label className="block mb-4 text-sm">Optional job description<textarea className="block w-full border rounded p-3 mt-2" rows={5} value={jobDescription} onChange={e=>setJobDescription(e.target.value)} maxLength={12000} placeholder="Paste the vacancy requirements here" /></label>
                 <div className="relative">
                   {/* Decorative glowing backdrops */}
                   <div className="absolute inset-0 bg-gradient-to-r from-purple-500/5 via-pink-500/5 to-orange-500/5 rounded-[3rem] blur-xl" />
@@ -792,6 +796,7 @@ export default function ATSScorePage() {
 
                     {/* Progress sliders */}
                     <div className="space-y-6">
+                      {scoreData.jobMatch?.score != null && <div className="p-4 border rounded mb-4"><h3>Job description word overlap: {scoreData.jobMatch.score}%</h3><p>Matched: {scoreData.jobMatch.matched.join(', ') || 'None'}</p><p>Not found: {scoreData.jobMatch.missing.join(', ') || 'None'}</p><p>This is literal word overlap, not a hiring prediction. Add only skills you actually possess.</p></div>}
                       {scoreData.breakdown.map((item: any, idx: number) => (
                         <div key={idx} className="space-y-2">
                           <div className="flex justify-between items-center text-xs sm:text-sm font-bold">

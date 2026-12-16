@@ -1,3 +1,4 @@
+import { matchJobDescription } from '@/lib/job-match';
 import { calculateATSScore, ScoringResult } from '@/constants/atsScorer';
 import { generateAIFeedback, AIFeedback } from '@/constants/generateAIFeedback';
 import { ResumeData } from '@/types/resume';
@@ -196,13 +197,10 @@ export function evaluateResumeATS(
       jobKeywords = roleTokens;
     }
     
-    const resumeLower = resumeText.toLowerCase();
-    const matchedJobKeywords = jobKeywords.filter(k => resumeLower.includes(k));
-    const missingJobKeywords = jobKeywords.filter(k => !resumeLower.includes(k));
-    
-    const matchPercentage = jobKeywords.length > 0 
-      ? Math.round((matchedJobKeywords.length / jobKeywords.length) * 100)
-      : 0;
+    const overlap = matchJobDescription(resumeText, input.targetJobDescription || input.targetRole || '');
+    const matchedJobKeywords = overlap.matched;
+    const missingJobKeywords = overlap.missing;
+    const matchPercentage = overlap.score ?? 0;
 
     targetRoleKeywordMatch = {
       targetRole: input.targetRole,
@@ -239,6 +237,6 @@ export function evaluateResumeATS(
     actionableImprovements: feedback.improvements.length > 0 ? feedback.improvements : scoring.improvements,
     suggestedBulletRewrites: feedback.rewrittenPoints,
     summaryFeedback: feedback.summary,
-    scoringClarification: `Overall ATS Score is ${scoring.score}/100 based on keyword density (30%), experience quality (25%), formatting compliance (15%), completeness (15%), and readability (15%).`,
+    scoringClarification: `Overall ATS Score is ${scoring.score}/100 based on skills heading evidence (30%), experience evidence (25%), text length (15%), section completeness (15%), and word-length heuristic (15%). This is not an employer ATS result.`,
   };
 }
