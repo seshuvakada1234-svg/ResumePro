@@ -34,6 +34,7 @@ import { templates } from "@/constants/templates";
 import { dummyResumeData } from "@/constants/dummyData";
 import { toast } from 'sonner';
 import PDFDownloadButton from './PDFDownloadButton';
+import { summaryExample, suggestSkills, writingPrompt } from '@/lib/resume-suggestions';
 
 const resumeSchema = z.object({
   id: z.string().optional(),
@@ -230,8 +231,6 @@ export const ResumeForm: React.FC<ResumeFormProps> = ({ initialData, onChange, o
     achievements: true,
   });
 
-  // AI loading indicator map
-  const [loadingAISug, setLoadingAISug] = useState<Record<string, boolean>>({});
   
   // Suggested skills store for quick badge bank
   const [suggestedSkills, setSuggestedSkills] = useState<string[]>([]);
@@ -476,6 +475,7 @@ export const ResumeForm: React.FC<ResumeFormProps> = ({ initialData, onChange, o
                         <div className="space-y-1 md:col-span-2 mt-2">
                           <div className="flex items-center justify-between mb-1.5">
                             <label className="text-xs font-bold text-[#0F172A] uppercase tracking-wider">Professional Summary</label>
+<button type="button" className="text-xs font-bold text-[#5B4DFF] px-2 py-1 rounded border border-indigo-100" onClick={() => { if (watchedData.personalInfo.summary?.trim() && !window.confirm('Replace existing summary with an editable example?')) return; setValue('personalInfo.summary', summaryExample(watchedData.title || '', (watchedData.skills || []).map(s => s.name)), {shouldDirty:true}); }}>Summary Examples</button>
                             
                           </div>
                           <textarea 
@@ -744,7 +744,7 @@ export const ResumeForm: React.FC<ResumeFormProps> = ({ initialData, onChange, o
                                               <label className="text-[10px] font-bold text-[#0F172A] uppercase tracking-wider">Description</label>
                                               
                                             </div>
-                                            <textarea {...register(`projects.${index}.description`)} placeholder="Summarize key features..." rows={2} className="w-full p-3 bg-white border border-gray-200 rounded-xl outline-none text-xs font-semibold text-[#0F172A] focus:border-[#A855F7] focus:ring-4 focus:ring-[#A855F7]/10 transition-all resize-none" />
+                                            <button type="button" className="text-xs font-bold text-[#5B4DFF] px-2 py-1 rounded border border-indigo-100" onClick={() => toast.info(writingPrompt('projects'), {duration:12000})}>Smart Suggest</button><textarea {...register(`projects.${index}.description`)} placeholder="Summarize key features..." rows={2} className="w-full p-3 bg-white border border-gray-200 rounded-xl outline-none text-xs font-semibold text-[#0F172A] focus:border-[#A855F7] focus:ring-4 focus:ring-[#A855F7]/10 transition-all resize-none" />
                                           </div>
                                         </div>
                                       </div>
@@ -791,7 +791,7 @@ export const ResumeForm: React.FC<ResumeFormProps> = ({ initialData, onChange, o
                                               <label className="text-[10px] font-bold text-[#0F172A] uppercase tracking-wider">Description</label>
                                               
                                             </div>
-                                            <textarea {...register(`internships.${index}.description` as any)} placeholder="Summarize responsibilities..." rows={2} className="w-full p-3 bg-white border border-gray-200 rounded-xl outline-none text-xs font-semibold text-[#0F172A] focus:border-[#A855F7] focus:ring-4 focus:ring-[#A855F7]/10 transition-all resize-none" />
+                                            <button type="button" className="text-xs font-bold text-[#5B4DFF] px-2 py-1 rounded border border-indigo-100" onClick={() => toast.info(writingPrompt('internships'), {duration:12000})}>Smart Suggest</button><textarea {...register(`internships.${index}.description` as any)} placeholder="Summarize responsibilities..." rows={2} className="w-full p-3 bg-white border border-gray-200 rounded-xl outline-none text-xs font-semibold text-[#0F172A] focus:border-[#A855F7] focus:ring-4 focus:ring-[#A855F7]/10 transition-all resize-none" />
                                           </div>
                                         </div>
                                       </div>
@@ -834,7 +834,7 @@ export const ResumeForm: React.FC<ResumeFormProps> = ({ initialData, onChange, o
                                               <label className="text-[10px] font-bold text-[#0F172A] uppercase tracking-wider">Description</label>
                                               
                                             </div>
-                                            <textarea {...register(`volunteerExperience.${index}.description` as any)} placeholder="Describe your contribution..." rows={2} className="w-full p-3 bg-white border border-gray-200 rounded-xl outline-none text-xs font-semibold text-[#0F172A] focus:border-[#A855F7] focus:ring-4 focus:ring-[#A855F7]/10 transition-all resize-none" />
+                                            <button type="button" className="text-xs font-bold text-[#5B4DFF] px-2 py-1 rounded border border-indigo-100" onClick={() => toast.info(writingPrompt('volunteerExperience'), {duration:12000})}>Smart Suggest</button><textarea {...register(`volunteerExperience.${index}.description` as any)} placeholder="Describe your contribution..." rows={2} className="w-full p-3 bg-white border border-gray-200 rounded-xl outline-none text-xs font-semibold text-[#0F172A] focus:border-[#A855F7] focus:ring-4 focus:ring-[#A855F7]/10 transition-all resize-none" />
                                           </div>
                                         </div>
                                       </div>
@@ -877,7 +877,7 @@ export const ResumeForm: React.FC<ResumeFormProps> = ({ initialData, onChange, o
                                               <label className="text-[10px] font-bold text-[#0F172A] uppercase tracking-wider">Description</label>
                                               
                                             </div>
-                                            <textarea {...register(`achievements.${index}.description` as any)} placeholder="Explain the context of this award..." rows={2} className="w-full p-3 bg-white border border-gray-200 rounded-xl outline-none text-xs font-semibold text-[#0F172A] focus:border-[#A855F7] focus:ring-4 focus:ring-[#A855F7]/10 transition-all resize-none" />
+                                            <button type="button" className="text-xs font-bold text-[#5B4DFF] px-2 py-1 rounded border border-indigo-100" onClick={() => toast.info(writingPrompt('achievements'), {duration:12000})}>Smart Suggest</button><textarea {...register(`achievements.${index}.description` as any)} placeholder="Explain the context of this award..." rows={2} className="w-full p-3 bg-white border border-gray-200 rounded-xl outline-none text-xs font-semibold text-[#0F172A] focus:border-[#A855F7] focus:ring-4 focus:ring-[#A855F7]/10 transition-all resize-none" />
                                           </div>
                                         </div>
                                       </div>
@@ -937,8 +937,7 @@ export const ResumeForm: React.FC<ResumeFormProps> = ({ initialData, onChange, o
                                         <label className={labelClass}>Job Description & Achievements</label>
                                         
                                       </div>
-                                      <textarea
-                                        {...register(`experience.${index}.description`)}
+                                      <button type="button" className="text-xs font-bold text-[#5B4DFF] px-2 py-1 rounded border border-indigo-100" onClick={() => toast.info(writingPrompt('experience'), {duration:12000})}>Smart Suggest</button><textarea {...register(`experience.${index}.description`)}
                                         placeholder="Add bullet points describing technical challenges, key outcomes..."
                                         rows={4}
                                         className="w-full min-h-[140px] p-4 border border-gray-200 rounded-2xl focus:border-[#A855F7] focus:ring-4 focus:ring-[#A855F7]/10 transition-all outline-none bg-white font-medium text-[#0F172A] placeholder-gray-400 text-sm transition-all duration-300 resize-none"
@@ -998,6 +997,7 @@ export const ResumeForm: React.FC<ResumeFormProps> = ({ initialData, onChange, o
                     >
                       <div className="pt-6 space-y-4">
                         <div className="flex justify-between items-center sm:pt-1">
+<button type="button" className="text-xs font-bold text-[#5B4DFF] px-2 py-1 rounded border border-indigo-100" onClick={() => setSuggestedSkills(suggestSkills(watchedData.title || '').filter(skill => !(watchedData.skills || []).some(s => s.name.toLowerCase() === skill.toLowerCase())))}>Suggest Skills</button>
                           
                           
                           <button
@@ -1009,7 +1009,7 @@ export const ResumeForm: React.FC<ResumeFormProps> = ({ initialData, onChange, o
                           </button>
                         </div>
 
-                        {/* Interactive AI Skill Badge Bank */}
+                        {/* Local skill suggestions */}
                         <AnimatePresence>
                           {suggestedSkills.length > 0 && (
                             <motion.div
@@ -1018,7 +1018,7 @@ export const ResumeForm: React.FC<ResumeFormProps> = ({ initialData, onChange, o
                               exit={{ opacity: 0, y: -5 }}
                               className="p-4 bg-[#F8FAFC] border border-[#ECECF5] rounded-2xl mt-2"
                             >
-                              <p className="text-[10px] font-bold text-[#0F172A] uppercase tracking-wider mb-2">Tap to append Suggested Skill:</p>
+                              <p className="text-[10px] font-bold text-[#0F172A] uppercase tracking-wider mb-2">Choose only skills you actually have:</p>
                               <div className="flex flex-wrap gap-1.5">
                                 {suggestedSkills.map((sk) => (
                                   <button
@@ -1240,8 +1240,7 @@ export const ResumeForm: React.FC<ResumeFormProps> = ({ initialData, onChange, o
                                     <label className={labelClass}>Project Description</label>
                                     
                                   </div>
-                                  <textarea
-                                    {...register(`projects.${index}.description`)}
+                                  <button type="button" className="text-xs font-bold text-[#5B4DFF] px-2 py-1 rounded border border-indigo-100" onClick={() => toast.info(writingPrompt('projects'), {duration:12000})}>Smart Suggest</button><textarea {...register(`projects.${index}.description`)}
                                     placeholder="Summarize the core technical stacks associated with this project and features..."
                                     rows={3}
                                     className="w-full min-h-[140px] p-4 border border-gray-200 rounded-2xl focus:border-[#A855F7] focus:ring-4 focus:ring-[#A855F7]/10 transition-all outline-none bg-white font-medium text-[#0F172A] placeholder-gray-400 text-sm transition-all duration-300 resize-none"
@@ -1398,8 +1397,7 @@ export const ResumeForm: React.FC<ResumeFormProps> = ({ initialData, onChange, o
                                     <label className={labelClass}>Description & Responsibilities</label>
                                     
                                   </div>
-                                  <textarea
-                                    {...register(`internships.${index}.description` as any)}
+                                  <button type="button" className="text-xs font-bold text-[#5B4DFF] px-2 py-1 rounded border border-indigo-100" onClick={() => toast.info(writingPrompt('internships'), {duration:12000})}>Smart Suggest</button><textarea {...register(`internships.${index}.description` as any)}
                                     placeholder="Summarize the core achievements and technologies utilized..."
                                     rows={3}
                                     className="w-full min-h-[140px] p-4 border border-gray-200 rounded-2xl focus:border-[#A855F7] focus:ring-4 focus:ring-[#A855F7]/10 transition-all outline-none bg-white font-medium text-[#0F172A] placeholder-gray-400 text-sm transition-all duration-300 resize-none"
@@ -1496,8 +1494,7 @@ export const ResumeForm: React.FC<ResumeFormProps> = ({ initialData, onChange, o
                                     <label className={labelClass}>Role Description</label>
                                     
                                   </div>
-                                  <textarea
-                                    {...register(`volunteerExperience.${index}.description` as any)}
+                                  <button type="button" className="text-xs font-bold text-[#5B4DFF] px-2 py-1 rounded border border-indigo-100" onClick={() => toast.info(writingPrompt('volunteerExperience'), {duration:12000})}>Smart Suggest</button><textarea {...register(`volunteerExperience.${index}.description` as any)}
                                     placeholder="Explain your contribution and community impact..."
                                     rows={3}
                                     className="w-full min-h-[140px] p-4 border border-gray-200 rounded-2xl focus:border-[#A855F7] focus:ring-4 focus:ring-[#A855F7]/10 transition-all outline-none bg-white font-medium text-[#0F172A] placeholder-gray-400 text-sm transition-all duration-300 resize-none"
@@ -1589,8 +1586,7 @@ export const ResumeForm: React.FC<ResumeFormProps> = ({ initialData, onChange, o
                                     <label className={labelClass}>Description / Context</label>
                                     
                                   </div>
-                                  <textarea
-                                    {...register(`achievements.${index}.description` as any)}
+                                  <button type="button" className="text-xs font-bold text-[#5B4DFF] px-2 py-1 rounded border border-indigo-100" onClick={() => toast.info(writingPrompt('achievements'), {duration:12000})}>Smart Suggest</button><textarea {...register(`achievements.${index}.description` as any)}
                                     placeholder="Explain the background, criteria, and impact of this recognition..."
                                     rows={3}
                                     className="w-full min-h-[140px] p-4 border border-gray-200 rounded-2xl focus:border-[#A855F7] focus:ring-4 focus:ring-[#A855F7]/10 transition-all outline-none bg-white font-medium text-[#0F172A] placeholder-gray-400 text-sm transition-all duration-300 resize-none"
