@@ -4,8 +4,9 @@ import { ArrowLeft, ShieldCheck, Cookie, Lock, Scale, UserCheck } from 'lucide-r
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | FreeResume.dev Official Partner",
-  description: "Read the Privacy Policy of FreeResume.dev. Learn how we handle your resume data, our usage of cookies, Google AdSense integration, and compliance with GDPR, CCPA, and privacy laws.",
+  alternates: { canonical: 'https://freeresume.dev/privacy' },
+  title: "Privacy Policy | FreeResume.dev",
+  description: "Read the Privacy Policy of FreeResume.dev. Learn how we handle your resume data, our usage of cookies, Google AdSense integration, and privacy choices.",
 };
 
 export default function PrivacyPolicy() {
@@ -18,11 +19,11 @@ export default function PrivacyPolicy() {
         
         <div className="space-y-4 mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-xs font-bold tracking-wider uppercase">
-            <ShieldCheck size={14} /> Security Verified
+            <ShieldCheck size={14} /> Privacy information
           </div>
           <h1 className="text-4xl font-black text-slate-900 tracking-tight">Privacy Policy</h1>
           <p className="text-sm text-slate-400">
-            Last Updated: May 27, 2026 | Effective Date: May 27, 2026
+            Last Updated: December 16, 2026
           </p>
         </div>
         
@@ -30,7 +31,7 @@ export default function PrivacyPolicy() {
           <section className="bg-slate-50 p-6 rounded-2xl border border-slate-100">
             <h2 className="text-lg font-bold text-slate-900 mb-2">Notice to Our Users</h2>
             <p className="text-sm">
-              At <strong>FreeResume.dev</strong> (the "Website"), we are deeply committed to protecting your privacy. This document outlines exactly what information we collect, how it is secured, how we use third-party services like Google AdSense, and your rights as a job-seeking candidate.
+              At <strong>FreeResume.dev</strong> (the "Website"), we are deeply committed to protecting your privacy. This document describes resume information, browser storage, third-party services and privacy choices.
             </p>
           </section>
 
@@ -46,7 +47,7 @@ export default function PrivacyPolicy() {
               <li><strong>Academic History:</strong> Institutions attended, degrees obtained, fields of study, aggregate scores (CGPA, SGPA, grades, or percentages), and completion timelines.</li>
               <li><strong>Professional Experience:</strong> Job titles, designations, company names, employment durations, concrete task descriptions, achievements, and structural skill listings.</li>
               <li><strong>Technical Competencies:</strong> Categorized listings of development frameworks, software toolsets, languages, and technical platforms.</li>
-              <li><strong>Anonymized Metadata:</strong> IP addresses, browser agents, operating system categories, and referral paths constructed via server interactions.</li>
+              <li><strong>Technical Metadata:</strong> IP addresses, browser agents, operating system categories, and referral paths constructed via server interactions.</li>
             </ul>
           </section>
 
@@ -55,15 +56,15 @@ export default function PrivacyPolicy() {
               <Cookie size={22} className="text-indigo-600" /> 2. Google AdSense & Third-Party Advertising
             </h2>
             <p>
-              We serve advertisements using <strong>Google AdSense</strong> to fund the ongoing operation and maintenance of FreeResume.dev. Google, as a third-party advertisement vendor, utilizes specialized tracking systems to show relevant programmatic ads on our platform.
+              We integrate advertising technology from <strong>Google AdSense</strong> to fund the ongoing operation and maintenance of FreeResume.dev. Advertising availability depends on account and site approval. Google may use cookies or similar technologies for advertising and measurement.
             </p>
             <div className="bg-amber-50/50 p-6 rounded-2xl border border-amber-100 space-y-4">
               <p className="font-semibold text-amber-900 my-0">Important AdSense Disclosures:</p>
               <ul className="list-disc pl-6 space-y-2 text-amber-800 text-sm">
                 <li>Google utilizes cookies to serve targeted advertisements based on a user's prior visits to this Website and other locations across the world wide web.</li>
-                <li>The use of tracking tools, specifically the <strong>DoubleClick DART cookie</strong>, enables Google and its authorized partners to showcase ads tailored perfectly to your professional or general interests.</li>
-                <li>You may immediately opt out of personalized AdSense advertising by visiting the official <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" className="underline font-bold text-indigo-600 hover:text-indigo-800">Google Ads Settings</a>.</li>
-                <li>Alternatively, you can opt out of a third-party vendor's use of cookies for personalized advertising by visiting the official <a href="https://aboutads.info" target="_blank" rel="noopener noreferrer" className="underline font-bold text-indigo-600 hover:text-indigo-800">Network Advertising Initiative Opt-Out Page</a>.</li>
+                <li>Learn how Google uses information from partner sites at <a href="https://policies.google.com/technologies/partner-sites" className="underline">Google partner-site privacy information</a>.</li>
+                <li>You can manage personalized Google advertising by visiting the official <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" className="underline font-bold text-indigo-600 hover:text-indigo-800">Google Ads Settings</a>.</li>
+                <li>Alternatively, you can opt out of a third-party vendor's use of cookies for personalized advertising by visiting the official <a href="https://aboutads.info" target="_blank" rel="noopener noreferrer" className="underline font-bold text-indigo-600 hover:text-indigo-800">Digital Advertising Alliance opt-out page</a>.</li>
               </ul>
             </div>
           </section>
@@ -73,34 +74,34 @@ export default function PrivacyPolicy() {
               <Lock size={22} className="text-indigo-600" /> 3. Data Protection and Client Privacy
             </h2>
             <p>
-              Your security is our paramount priority. Unlike standard builders that scrape and sell candidate profiles, <strong>FreeResume.dev keeps your data in your control</strong>.
+              Your security is our paramount priority. Resume processing depends on the feature you use. Avoid entering information that is not necessary for your application.
             </p>
             <ul className="list-disc pl-6 space-y-2 text-slate-600">
-              <li>All resume formulations are saved locally inside your browser's persistent sandbox storage (local storage or IndexedDB).</li>
-              <li>Information is only securely packaged and sent to our production servers momentarily during high-performance PDF rendering/export operations or if you opt-in to register or store resumes inside our optional database integrations.</li>
-              <li>We utilize high-grade industry encryption (SSL/TLS) for all transactions of raw data to prevent interception or modification.</li>
+              <li>The resume builder and score checker may store resume information and results in browser storage. You can clear this information using your browser settings.</li>
+              <li>Features that use server-side processing, including some AI or export operations, may transmit submitted information to servers. The score checker processes extracted resume text in the browser and may save results locally.</li>
+              <li>The website uses HTTPS for network connections. No method of transmission or storage guarantees absolute security.</li>
             </ul>
           </section>
 
           <section className="space-y-4">
             <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-3">
-              <Scale size={22} className="text-indigo-600" /> 4. GDPR & CCPA Compliance
+              <Scale size={22} className="text-indigo-600" /> 4. Privacy rights and requests
             </h2>
             <p>
-              We operate under global standards of data autonomy. Depending on your regulatory location (specifically under current GDPR and CCPA rules), you have clear, legal consumer options:
+              Depending on applicable law and your location, you may have rights including:
             </p>
             <ul className="list-disc pl-6 space-y-2 text-slate-600">
               <li><strong>The Right to Access:</strong> You can query us to verify exactly what data is held within any digital storage systems we use.</li>
-              <li><strong>The Right to Erasure:</strong> You can request full, immediate removal of your credentials and account metadata.</li>
-              <li><strong>The Right to Rectification:</strong> You retain complete liberty to instantly modify or correct any records on demand.</li>
-              <li><strong>The Right to Restrict Processing:</strong> You can request that we immediately suspend any computational analysis of your patterns.</li>
+              <li><strong>The Right to Erasure:</strong> You can request removal of your credentials and account metadata.</li>
+              <li><strong>The Right to Rectification:</strong> You retain complete liberty to modify or correct any records on demand.</li>
+              <li><strong>The Right to Restrict Processing:</strong> You can request that we restrict any computational analysis of your patterns.</li>
             </ul>
           </section>
 
           <section className="space-y-4">
             <h2 className="text-2xl font-bold text-slate-900">5. Continuous Revisions</h2>
             <p>
-              We reserve the comprehensive right to modify this structural policy document to remain strictly compliant with global internet laws and evolving Google AdSense rules. We encourage users to habitually check this policy to stay abreast of privacy measures.
+              We may update this policy as features or applicable requirements change. We encourage users to habitually check this policy to stay abreast of privacy measures.
             </p>
           </section>
 

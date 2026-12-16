@@ -35,22 +35,22 @@ export default function ATSCheckerPage() {
             {
               icon: <Search className="text-indigo-600" size={32} />,
               title: "Keyword Analysis",
-              desc: "We scan your resume for industry-specific keywords that recruiters look for."
+              desc: "Compare extracted resume text with an optional job description using literal word overlap."
             },
             {
               icon: <ShieldCheck className="text-indigo-600" size={32} />,
-              title: "Format Validation",
-              desc: "Ensure your resume layout is readable by all major Applicant Tracking Systems."
+              title: "Text Review",
+              desc: "Review extracted text and section evidence. Compatibility with employer systems is not guaranteed."
             },
             {
               icon: <Target className="text-indigo-600" size={32} />,
               title: "Real-time Scoring",
-              desc: "Get instant feedback as you build your resume with our integrated scoring system."
+              desc: "Get rule-based feedback on uploaded resume text."
             }
           ].map((feature, idx) => (
             <div key={idx} className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
               <div className="mb-6">{feature.icon}</div>
-              <h3 className="text-xl font-bold text-gray-900 mb-4">{feature.title}</h3>
+              <h2 className="text-xl font-bold text-gray-900 mb-4">{feature.title}</h2>
               <p className="text-gray-600 leading-relaxed">{feature.desc}</p>
             </div>
           ))}
@@ -64,11 +64,11 @@ export default function ATSCheckerPage() {
           <div className="relative z-10 space-y-8">
             <h2 className="text-3xl md:text-5xl font-black tracking-tight">Ready to check your score?</h2>
             <p className="text-indigo-100 text-lg md:text-xl max-w-2xl mx-auto">
-              Start building your resume now and see your ATS score update in real-time. It's 100% free.
+              Upload a resume for a free text-based review. The score is an estimate, not an employer screening result.
             </p>
             <div className="flex justify-center">
-              <Link href="/" className="px-8 py-4 bg-white text-indigo-600 rounded-xl font-bold text-lg hover:bg-indigo-50 transition-all shadow-xl">
-                Start Building Now 🚀
+              <Link href="/ats-score" className="px-8 py-4 bg-white text-indigo-600 rounded-xl font-bold text-lg hover:bg-indigo-50 transition-all shadow-xl">
+                Check Resume
               </Link>
             </div>
           </div>

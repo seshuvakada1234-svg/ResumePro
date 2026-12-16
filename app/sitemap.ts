@@ -7,9 +7,9 @@ import { templates } from "@/constants/templates";
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://freeresume.dev";
   const paths = [
-    "/", "/templates", "/ats-checker", "/ats-score", "/ats-scanner",
+    "/", "/templates", "/ats-checker", "/ats-score",
     "/ats-format", "/ats-score-guide", "/resume-examples", "/resume-guide",
-    "/resume-score", "/contact", "/privacy", "/terms", "/about", "/blog",
+    "/contact", "/privacy", "/terms", "/about", "/blog",
     "/tips", "/tips/resume-writing", "/tips/tcs-resume",
     ...templates.map(item => `/templates/${item.id}`),
     ...Object.values(RESUME_EXAMPLES).map(item => `/resume-examples/${item.slug}`),

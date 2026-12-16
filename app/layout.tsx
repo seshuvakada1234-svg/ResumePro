@@ -44,15 +44,12 @@ export const metadata: Metadata = {
   openGraph: {
     title: "FreeResume – Free ATS Resume Builder & Resume Checker",
     description: "Build ATS-friendly resumes online for free. Create a resume, choose a template, download a PDF and review ATS compatibility.",
-    url: "https://freeresume.dev",
     siteName: "FreeResume",
     locale: "en_US",
     type: "website",
     images: [
       {
         url: "https://freeresume.dev/logo.png",
-        width: 1200,
-        height: 630,
         alt: "FreeResume ATS Resume Builder",
       },
     ],
