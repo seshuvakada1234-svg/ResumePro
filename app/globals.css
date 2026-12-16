@@ -230,3 +230,15 @@ body {
     height: 22px !important;
   }
 }
+/* Native print export: keep text as text, not a canvas screenshot. */
+#resume-print-root { position: fixed; left: -10000px; top: 0; width: 794px; pointer-events: none; }
+@media print {
+ @page { size: A4; margin: 0; }
+ html:has(body.resume-printing), body.resume-printing { width: 210mm !important; height: auto !important; min-height: 0 !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; background: white !important; }
+ body.resume-printing > :not(#resume-print-root) { display: none !important; }
+ body.resume-printing > #resume-print-root { display: block !important; position: static !important; width: 210mm !important; height: auto !important; overflow: visible !important; color-adjust: exact; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+ #resume-print-root .a4-page { width: 210mm !important; height: auto !important; min-height: 0 !important; max-height: none !important; margin: 0 !important; box-shadow: none !important; overflow: visible !important; }
+ #resume-print-root h1, #resume-print-root h2, #resume-print-root h3 { break-after: avoid; }
+ #resume-print-root li, #resume-print-root img { break-inside: avoid; }
+ #resume-print-root p { orphans: 3; widows: 3; }
+}
