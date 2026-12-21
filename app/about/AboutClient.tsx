@@ -42,6 +42,7 @@ export default function AboutClient() {
                   Land Your Dream Job
                 </span>
               </h1>
+              <p className="text-sm font-medium text-gray-600 mb-4">Vakada Seshu — Independent Developer</p>
               <p className="text-lg md:text-xl text-gray-500 max-w-2xl mx-auto mb-10 leading-relaxed">
                 Welcome to the official <strong>FreeResume.dev</strong>. We simplify resume creation with high-authority, ATS-friendly templates designed for the modern job market.
               </p>
