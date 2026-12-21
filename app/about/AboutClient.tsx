@@ -42,7 +42,12 @@ export default function AboutClient() {
                   Land Your Dream Job
                 </span>
               </h1>
-              <p className="text-sm font-medium text-gray-600 mb-4">Vakada Seshu — Independent Developer</p>
+              <section aria-labelledby="developer-identity" className="mb-4">
+                <h2 id="developer-identity" className="text-sm font-semibold text-gray-900">Who is the developer?</h2>
+                <p className="text-sm font-medium text-gray-600">
+                  <a href="https://github.com/seshuvakada1234-svg" className="underline">Vakada Seshu — Independent Developer</a>
+                </p>
+              </section>
               <p className="text-lg md:text-xl text-gray-500 max-w-2xl mx-auto mb-10 leading-relaxed">
                 Welcome to the official <strong>FreeResume.dev</strong>. We simplify resume creation with high-authority, ATS-friendly templates designed for the modern job market.
               </p>

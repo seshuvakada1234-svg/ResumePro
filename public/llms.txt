@@ -12,3 +12,7 @@
 - [Career tips](https://freeresume.dev/tips)
 - [Privacy policy](https://freeresume.dev/privacy)
 - [Contact](https://freeresume.dev/contact)
+
+## Developer identity
+- [About FreeResume](https://freeresume.dev/about): Vakada Seshu — Independent Developer.
+- [GitHub profile](https://github.com/seshuvakada1234-svg): Professional identity link.
