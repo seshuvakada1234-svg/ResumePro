@@ -21,12 +21,12 @@ export const RESUME_EXAMPLES: Record<string, ResumeExample> = {
   "software-engineer": {
     slug: "software-engineer",
     role: "Software Engineer",
-    metaTitle: "Software Engineer Resume Examples for Freshers 2026 (ATS Safe)",
-    metaDesc: "Get a high-scoring Software Engineer resume example for freshers. Download ATS-compliant templates, key computer science skills, and word-by-word guides.",
+    metaTitle: "Software Engineer Resume Examples for Freshers 2026 (Illustrative)",
+    metaDesc: "Get a Software Engineer resume example for freshers. Download editable templates, key computer science skills, and word-by-word guides.",
     objective: "Highly motivated and detail-oriented B.Tech Computer Science graduate seeking a Software Engineer position at a high-growth technology company. Eager to leverage strong foundational knowledge in Data Structures, Algorithms, Object-Oriented Programming, and full-stack development to build scalable software solutions.",
     skills: ["Data Structures & Algorithms", "Object-Oriented Programming (OOPs)", "Web Development", "Database Management Systems", "Software Development Life Cycle (SDLC)"],
     tools: ["Java", "Python", "React.js", "Node.js", "MySQL", "MongoDB", "Git", "VS Code"],
-    sampleCompany: "TechSolutions India",
+    sampleCompany: "TechSolutions India (fictional example)",
     sampleRole: "Software Engineer Trainee",
     sampleLocation: "Bengaluru, India",
     sampleResponsibilities: [
@@ -87,7 +87,7 @@ export const RESUME_EXAMPLES: Record<string, ResumeExample> = {
     objective: "Ambitious Software Engineer with a specialized interest in enterprise Java development. Skilled in Core Java, Spring MVC, Spring Boot, and relational database queries. Seeking a developer role to construct reliable back-end architectures and robust application components.",
     skills: ["Core Java (Multi-threading, Collections)", "Spring Boot & Spring Web", "Hibernate ORM", "Relational Databases", "Microservices Architecture"],
     tools: ["Java 17", "Spring Boot", "Hibernate", "MySQL", "PostgreSQL", "Maven", "JUnit", "IntelliJ IDEA"],
-    sampleCompany: "ValueInformatics",
+    sampleCompany: "ValueInformatics (fictional example)",
     sampleRole: "Backend Engineering Intern",
     sampleLocation: "Hyderabad, India",
     sampleResponsibilities: [
@@ -144,7 +144,7 @@ export const RESUME_EXAMPLES: Record<string, ResumeExample> = {
     objective: "Creative Front-End Engineer specializing in React.js. Passionate about structuring interactive, modular, and component-based user interfaces. Seeking to join a product-focused engineering squad to engineer premium browser experiences.",
     skills: ["State Management (Redux, Context API)", "ES6+ JavaScript", "Responsive Design Methodologies", "Component Lifecycle & Hooks", "API Integration"],
     tools: ["React.js", "Next.js", "Redux Toolkit", "Tailwind CSS", "JavaScript", "HTML5", "CSS3", "Webpack"],
-    sampleCompany: "PixelPerfect Labs",
+    sampleCompany: "PixelPerfect Labs (fictional example)",
     sampleRole: "Frontend Intern",
     sampleLocation: "Pune, India",
     sampleResponsibilities: [
@@ -201,7 +201,7 @@ export const RESUME_EXAMPLES: Record<string, ResumeExample> = {
     objective: "Analytical and detail-oriented graduate with strong analytical skills. Skilled in translating raw data into meaningful business insights. Proficient in database querying, script execution, and visual dashboard interfaces.",
     skills: ["Data Querying & Extraction", "Statistical Computations", "Dashboard Visualization", "Data Wrangling & Cleaning", "Predictive Analytics Models"],
     tools: ["SQL", "Excel (VBA, Pivot Tables)", "Python (Pandas, NumPy)", "Power BI", "Tableau", "Jupyter", "PostgreSQL"],
-    sampleCompany: "MetricsEdge Consulting",
+    sampleCompany: "MetricsEdge Consulting (fictional example)",
     sampleRole: "Junior Analyst Apprentice",
     sampleLocation: "Noida, India",
     sampleResponsibilities: [
@@ -258,7 +258,7 @@ export const RESUME_EXAMPLES: Record<string, ResumeExample> = {
     objective: "Dedicated, patient, and energetic educator with a degree in Education. Passionate about designing interactive learning activities, managing classroom spaces, and supporting students in reaching their full potential.",
     skills: ["Curriculum & Lesson Design", "Classroom Administration", "Remote Learning Toolsets", "Parent-Teacher Relations", "Student Evaluation Strategies"],
     tools: ["MS PowerPoint", "Google Classroom", "Zoom", "Kahoot", "Quizizz", "Interactive Whiteboards"],
-    sampleCompany: "St. Thomas Public School",
+    sampleCompany: "St. Thomas Public School (fictional example)",
     sampleRole: "Primary Teacher Trainee",
     sampleLocation: "Chennai, India",
     sampleResponsibilities: [
@@ -305,12 +305,12 @@ export const RESUME_EXAMPLES: Record<string, ResumeExample> = {
   "hr": {
     slug: "hr",
     role: "HR Professional",
-    metaTitle: "HR Resume Examples for Freshers & MBA Grads (ATS Safe)",
+    metaTitle: "HR Resume Examples for Freshers & MBA Grads (Illustrative)",
     metaDesc: "Create a polished HR resume. Learn how to highlight Talent Acquisition, Employee Engagement, Onboarding, and Indian HR policies.",
     objective: "Dynamic and highly organized MBA (Human Resources) graduate searching for an entry-level HR role. Eager to support recruitment cycles, master payroll tools, design engagement activities, and foster a healthy workspace.",
     skills: ["Talent Acquisition & Sourcing", "Onboarding & Offboarding Cycles", "Employee Welfare & Engagement", "Labor Law Compliance", "Data Tracking & HRIS"],
     tools: ["Workday", "Darwinbox", "LinkedIn Recruiter", "MS Excel", "Google Sheets", "Applicant Tracking Systems"],
-    sampleCompany: "ApexCorp Enterprise",
+    sampleCompany: "ApexCorp Enterprise (fictional example)",
     sampleRole: "Human Resources Associate",
     sampleLocation: "Mumbai, India",
     sampleResponsibilities: [
@@ -350,7 +350,7 @@ export const RESUME_EXAMPLES: Record<string, ResumeExample> = {
     objective: "Detail-oriented and mathematically precise B.Com graduate seeking an Accountant position. Expert in ledger operations, bank statement reconciliations, tax documentation structure, and corporate accounting databases.",
     skills: ["General Ledger Operations", "Bank Reconciliations", "GST & TDS Computation", "Financial Reporting", "Audit Coordination Support"],
     tools: ["Tally Prime", "Busy Accounting", "MS Excel (VBA, Pivot Tables)", "Marg ERP", "Quickbooks"],
-    sampleCompany: "A.K. Sharma & Associates",
+    sampleCompany: "A.K. Sharma & Associates (fictional example)",
     sampleRole: "Junior Accountant Apprentice",
     sampleLocation: "Delhi NCR, India",
     sampleResponsibilities: [
@@ -390,7 +390,7 @@ export const RESUME_EXAMPLES: Record<string, ResumeExample> = {
     objective: "Enthusiastic and technically skilled B.Tech Mechanical Engineering graduate. Solid grasp of CAD drafting, fluid mechanics, design standards, and materials. Hoping to secure an entry-level engineering role to support design and manufacturing teams.",
     skills: ["CAD Modeling & Drafting", "Finite Element Analysis (FEA)", "Manufacturing Workflows", "Thermodynamics & Fluid Dynamics", "Quality Control Frameworks"],
     tools: ["AutoCAD", "SolidWorks", "Ansys Workbench", "MATLAB", "MS Office", "CNC Programming"],
-    sampleCompany: "PrecisionMotors India",
+    sampleCompany: "PrecisionMotors India (fictional example)",
     sampleRole: "Graduate Engineer Trainee",
     sampleLocation: "Pune, India",
     sampleResponsibilities: [
@@ -430,7 +430,7 @@ export const RESUME_EXAMPLES: Record<string, ResumeExample> = {
     objective: "Diligent B.Tech Civil Engineering graduate seeking an entry-level Site Engineer or Design Associate position. Strong knowledge of steel/concrete structures, site surveying, material estimation, and computer-aided architectural drawing.",
     skills: ["Structural Analysis & Design", "Construction Estimation", "Site Supervision Methods", "Geotechnical Engineering Core", "Surveying & Mapping Techniques"],
     tools: ["AutoCAD", "STAAD.Pro", "Revit", "MS Project", "Total Station Survey Tool", "MS Excel"],
-    sampleCompany: "L&T Infrastructure Projects",
+    sampleCompany: "L&T Infrastructure Projects (fictional example)",
     sampleRole: "Site Engineer Intern",
     sampleLocation: "Kolkata, India",
     sampleResponsibilities: [
@@ -470,7 +470,7 @@ export const RESUME_EXAMPLES: Record<string, ResumeExample> = {
     objective: "Strategic and results-driven MBA graduate (specializing in Marketing and Business Development). Eager to secure a Management Trainee or Business Development associate role to leverage strengths in competitive analysis, data-backed strategy, and communication.",
     skills: ["Market Research & Competitor Audit", "Strategic Business Development", "Financial Analysis & Forecasting", "Team Coordination", "Corporate Presentation Design"],
     tools: ["MS Excel (Power Pivot)", "MS PowerPoint", "Google Analytics", "Salesforce CRM", "Tableau", "SPSS Statistics"],
-    sampleCompany: "GlobalGrowth Solutions",
+    sampleCompany: "GlobalGrowth Solutions (fictional example)",
     sampleRole: "Business Development Apprentice",
     sampleLocation: "Bengaluru, India",
     sampleResponsibilities: [
@@ -510,7 +510,7 @@ export const RESUME_EXAMPLES: Record<string, ResumeExample> = {
     objective: "B.Tech graduate with advanced computational knowledge and expertise back-end development using Python code. Adept at building clean REST APIs, writing automation scripts, and structuring reliable server operations.",
     skills: ["Python Core Writing", "REST API Frameworks", "Database Design & Queries", "Object-Oriented Coding", "Automated Web Scraping"],
     tools: ["Python 3", "Django", "FastAPI", "PostgreSQL", "Git", "Docker", "Selenium", "Postman"],
-    sampleCompany: "DataStream Analytics",
+    sampleCompany: "DataStream Analytics (fictional example)",
     sampleRole: "Python Developer Trainee",
     sampleLocation: "Chennai, India",
     sampleResponsibilities: [
@@ -550,7 +550,7 @@ export const RESUME_EXAMPLES: Record<string, ResumeExample> = {
     objective: "Passionate front-end software architect with high visual precision. Able to craft highly interactive and thoroughly responsive webpage elements that prioritize accessibility, logical flow, and extreme performance.",
     skills: ["HTML5 & Semantics", "Modern CSS & Flexbox", "JavaScript (ES6+)", "UI Responsive Alignments", "Browser Performance Auditing"],
     tools: ["JavaScript", "HTML5", "CSS3", "Tailwind CSS", "ReactJS", "NextJS", "Chrome DevTools", "Figma"],
-    sampleCompany: "WebCreations India",
+    sampleCompany: "WebCreations India (fictional example)",
     sampleRole: "Frontend Developer Intern",
     sampleLocation: "Mumbai, India",
     sampleResponsibilities: [
@@ -589,7 +589,7 @@ export const RESUME_EXAMPLES: Record<string, ResumeExample> = {
     objective: "System engineering graduate seeking a Junior DevOps Engineer role. Passionate about automating software delivery pipelines, configuring cloud services, monitoring clusters, and strengthening deployment security.",
     skills: ["CI/CD Pipeline Design", "Cloud Infrastructure Hosting", "Containerization & Registry", "Linux Scripting & Bash", "Infrastructure Monitoring Protocols"],
     tools: ["Docker", "Kubernetes", "AWS (EC2, S3)", "Jenkins", "GitHub Actions", "Linux (Ubuntu)", "Bash", "Terraform"],
-    sampleCompany: "CloudInfra Partners",
+    sampleCompany: "CloudInfra Partners (fictional example)",
     sampleRole: "Cloud Support Apprentice",
     sampleLocation: "Bengaluru, India",
     sampleResponsibilities: [
@@ -629,7 +629,7 @@ export const RESUME_EXAMPLES: Record<string, ResumeExample> = {
     objective: "Creative and analytical BBA graduate looking to join an active brand coordination team. Highly skilled at drafting engaging visual messages, monitoring user outreach metrics, and organizing brand events.",
     skills: ["Digital Outreach Strategy", "Content & Media Planning", "Brand Interaction Audits", "Social Analytics Assessment", "Event Management Logistics"],
     tools: ["Google Ads", "Meta Business Suite", "Google Analytics", "Canva", "Mailchimp", "MS Excel"],
-    sampleCompany: "CreativeGroup India",
+    sampleCompany: "CreativeGroup India (fictional example)",
     sampleRole: "Digital Marketing Intern",
     sampleLocation: "Noida, India",
     sampleResponsibilities: [
@@ -668,7 +668,7 @@ export const RESUME_EXAMPLES: Record<string, ResumeExample> = {
     objective: "Highly energetic and persuasive business graduate aiming for a Sales Associate position. Skilled in customer relationship management, consultative client pitching, product explanation, and pipeline tracking.",
     skills: ["Client Consultation Pitching", "Outbound Lead Lead Sourcing", "Relationship Management Core", "Negotiation & Proposal Drafts", "CRM Platform Updates"],
     tools: ["Salesforce", "Zoho CRM", "LinkedIn Sales Navigator", "Google Sheets", "MS Excel"],
-    sampleCompany: "FinEdge Wealth",
+    sampleCompany: "FinEdge Wealth (fictional example)",
     sampleRole: "Retail Sales Trainee",
     sampleLocation: "Gurugram, India",
     sampleResponsibilities: [
@@ -707,7 +707,7 @@ export const RESUME_EXAMPLES: Record<string, ResumeExample> = {
     objective: "Helpful and customer-centric professional seeking a Customer Support Specialist position. Dedicated to resolving customer concerns with high empathy, clear guidance, and rapid response times.",
     skills: ["Customer Care Empathy", "Inbound Helpdesk Ticketing", "Problem Troubleshooting Guides", "Live Chat Interaction", "Database Management Notes"],
     tools: ["Zendesk", "Freshdesk", "Intercom", "Slack", "MS Word"],
-    sampleCompany: "QuickServe Solutions",
+    sampleCompany: "QuickServe Solutions (fictional example)",
     sampleRole: "Customer Care Intern",
     sampleLocation: "Ahmedabad, India",
     sampleResponsibilities: [
@@ -746,7 +746,7 @@ export const RESUME_EXAMPLES: Record<string, ResumeExample> = {
     objective: "Organized and analytical MBA graduate looking for a Junior Project Manager position. Highly skilled in Agile principles, defining workspace scopes, managing timelines, and keeping teams synchronized.",
     skills: ["Agile & Scrum Principles", "Timeline & Milestone Forecasting", "Team Resource Allocation", "Risk Identification Safety", "Stakeholder Updates Reporting"],
     tools: ["Jira", "Asana", "Trello", "MS Project", "Slack", "Google Workspace"],
-    sampleCompany: "SprintTech Labs",
+    sampleCompany: "SprintTech Labs (fictional example)",
     sampleRole: "Project Coordinator Intern",
     sampleLocation: "Bengaluru, India",
     sampleResponsibilities: [
@@ -785,7 +785,7 @@ export const RESUME_EXAMPLES: Record<string, ResumeExample> = {
     objective: "Highly creative visual artist searching for a Graphic Designer role. Solid expertise drafting vector assets, print templates, and social branding configurations. Focused on producing distinct, polished assets.",
     skills: ["Vector Design Creation", "Typography Pair Layouts", "Branding Design Systems", "Responsive Asset Formats", "Creative Direction Styling"],
     tools: ["Adobe Photoshop", "Adobe Illustrator", "Figma", "Canva", "InDesign", "CorelDraw"],
-    sampleCompany: "VividAds Media",
+    sampleCompany: "VividAds Media (fictional example)",
     sampleRole: "Graphic Design Intern",
     sampleLocation: "Kochi, India",
     sampleResponsibilities: [
@@ -824,7 +824,7 @@ export const RESUME_EXAMPLES: Record<string, ResumeExample> = {
     objective: "Data-driven marketing graduate aiming for a Digital Marketer role. Expert in analyzing conversion loops, managing paid ad campaigns, auditing SEO structures, and maximizing client acquisition pipelines.",
     skills: ["Paid Search Ads (PPC)", "Search Engine Optimization (SEO)", "Conversion Rate Audits", "Social Brand Campaigns", "Web Traffic Analytics"],
     tools: ["Google Analytics", "Google Ads", "Meta Ads Manager", "Ahrefs", "SEMrush", "Search Console"],
-    sampleCompany: "GrowthFlow Digital",
+    sampleCompany: "GrowthFlow Digital (fictional example)",
     sampleRole: "Paid Ads Apprentice",
     sampleLocation: "Noida, India",
     sampleResponsibilities: [
@@ -863,7 +863,7 @@ export const RESUME_EXAMPLES: Record<string, ResumeExample> = {
     objective: "Highly articulate and creative English graduate seeking a Content Writer position. Passionate about researching industry topics, writing SEO-optimized blogs, and drafting highly clear, engaging copywriting items.",
     skills: ["SEO Keyword Research", "Creative Copywriting", "Proofreading & Editing", "Content Topic Outlining", "WordPress Management"],
     tools: ["WordPress", "Google Docs", "Grammarly Pro", "Yoast SEO", "SurferSEO", "Ahrefs"],
-    sampleCompany: "InciteMedia Agency",
+    sampleCompany: "InciteMedia Agency (fictional example)",
     sampleRole: "Content Writer Intern",
     sampleLocation: "Delhi, India",
     sampleResponsibilities: [

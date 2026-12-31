@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import { matchJobDescription } from '../lib/job-match';
+import { calculateATSScore } from '../constants/atsScorer';
+import { CAREER_TIPS_DB } from '../lib/career-tips-db';
+import { BLOG_POSTS_DB } from '../lib/blog-db';
+assert.equal(calculateATSScore('').score,0);
+assert.equal(matchJobDescription('JavaScript','Java').score,0);
+assert.equal(matchJobDescription('Excel','').score,null);
+assert.ok(matchJobDescription('Financial reporting','Financial reporting').matched.includes('financial reporting'));
+assert.ok(matchJobDescription('financial analysis and reporting','financial reporting').missing.includes('financial reporting'));
+assert.equal(Object.keys(CAREER_TIPS_DB).length,30);
+assert.equal(Object.keys(BLOG_POSTS_DB).length,6);
+console.log('Resume quality regression checks passed');

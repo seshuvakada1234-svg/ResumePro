@@ -8,6 +8,8 @@ export function suggestSkills(role: string): string[] {
  [/nurs|health|clinical/i,['Patient communication','Clinical documentation','Infection prevention']],
  [/teach|educat|tutor/i,['Lesson planning','Assessment','Classroom management']],
  [/market|sales/i,['Market research','Campaign planning','Customer communication']],
+ [/manufactur|production|quality|mechanic/i,['Quality checks','Process documentation','Safety procedures']],
+ [/logistics|warehouse|inventory/i,['Inventory records','Dispatch coordination','Stock reconciliation']],
  [/manager|operations|admin/i,['Planning','Process improvement','Reporting']]
  ];
  return [...new Set([...groups.filter(([p])=>p.test(role)).reduce<string[]>((a,[,v])=>a.concat(v),[]),'Communication','Problem solving','Time management'])];
