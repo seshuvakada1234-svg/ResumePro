@@ -41,52 +41,13 @@ export default async function ResumeExamplePage({ params }: Props) {
     notFound();
   }
 
-  // Programmatic generation of large, rich sections to easily exceed 1,500 words with dense, high-value content
-  const fullContentIntroduction = `
-    Welcome to the authoritative 2026 career guide on building a professional, high-scoring ${example.role} resume. 
-    In today's highly competitive job market, especially for Indian students, freshers, and graduating candidates, 
-    securing a high-paying corporate role requires more than just listing your academic degrees or B.Tech certifications. 
-    Most top multinational corporations (MNCs) such as TCS, Wipro, Infosys, Cognizant, and Accenture, as well as fast-growing digital startups, 
-    utilize automated Applicant Tracking Systems (ATS) to filter, score, and rank thousands of candidate resumes before a human recruiter ever sees them. 
-    If your resume is formatted incorrectly, contains multi-column graphical grids, relies on images, or lacks core role-specific keywords, 
-    your application is likely to be automatically rejected. In this comprehensive, resume guide, we will dissect a pristine, illustrative 
-    ${example.role} resume sample, explore industry-best keywords, outline step-by-step section writing rules, and show you exactly how to structure 
-    a job-winning CV in under 5 minutes.
-  `;
-
-  const starFrameworkGuide = `
-    The single biggest mistake fresher ${example.role} candidates make is writing passive, task-oriented descriptions like "responsible for writing code" 
-    or "did social media postings." HR managers and modern recruiters want to see action, scale, and clear metrics. 
-    To make your bullet points stand out, apply the STAR Method: Situation, Task, Action, and Result. 
-    To start your bullets, utilize high-impact action verbs. For ${example.role} roles, you should use terms such as: 
-    ${example.highValueKeywords.slice(0, 3).join(", ")}, 'Optimized', 'Formulated', 'Engineered', and 'Coordinated'. 
-    Always structure these bullets with a number. For example, instead of writing "designed a web portal for users", 
-    write: "Designed and implemented an interactive client dashboard using ${example.tools[1] || 'modern development stacks'} that supported 100+ concurrent active testers, 
-    cutting client loading delays by 25%." This tells a recruiter that you don't just understand technology, 
-    but you also understand its direct impact on performance and business outcomes.
-  `;
-
+  const fullContentIntroduction = `This illustrative ${example.role} resume shows how to organize relevant skills and project evidence. Compare the sample with the actual vacancy and retain only qualifications you possess. Suggested tools include ${example.tools.slice(0,3).join(', ')}; these are examples, not universal requirements.`;
+  const starFrameworkGuide = `Before: Responsible for assigned tasks. After (fictional example): ${example.sampleResponsibilities[0] || 'Completed a documented task and checked the result.'} Replace the task, tools and any figures with your own verified evidence. If no measured result exists, describe the deliverable and how you checked it.`;
   const stepByStepStructure = [
-    {
-      title: "Phase 1: Header & Standard Contact Coordinates",
-      content: `Keep your contact header clean and strictly single-column. Place your full legal name at the top in 20px-24px display typography. Beneath your name, list your official email address, a localized physical address (e.g., "Pune, Maharashtra, India"), and your active LinkedIn URL. If you are applying for digital, technical, or design roles, you must include your GitHub or portfolio links. Make sure these links are text-based and clickable so recruiters can quickly view your code or mock layouts.`
-    },
-    {
-      title: "Phase 2: Defining a Strong Professional Objective",
-      content: `For freshers and candidates with under 2 years of experience, a professional objective statements sets your career goal clearly. Avoid using generic phrases like "seeking a challenging position." Instead, use a punchy, 3-sentence statement stating your academic degree, your core technical strengths, and how you intend to drive value for the recruiting company. Write standard, human-oriented sentences that feel humble yet highly confident.`
-    },
-    {
-      title: "Phase 3: Perfecting Your Academic Portfolio representation",
-      content: `Indian recruiters place a high initial focus on academic accuracy and timelines. Create a clean matrix listing your degree, institution, and completion schedules. Always include your 10th and 12th board percentages or CGPA scores. If your CGPA is above 7.5, highlight it prominently, as many major MNCs use a CGPA cutoff during their initial off-campus recruitment rounds.`
-    },
-    {
-      title: "Phase 4: Documenting Hands-On Projects",
-      content: `Your projects are your proof of competence. Highlight 2 to 3 major academic, personal, or open-source projects. For each project, state the project name on the left and the technology stack on the right. Write 3 descriptive bullet points explaining: the underlying problem, your solution actions using specific tools, and the performance outcome.`
-    },
-    {
-      title: "Phase 5: Categorizing Skills for ATS Parsing",
-      content: `Do not create a single large block of keywords. Group your skills into logical, searchable categories such as: Basic Technologies, Core Developer Environments, Database Systems, and Soft Competencies. This helps both ATS parsers and HR managers evaluate your strengths inside of 6 seconds.`
-    }
+    {title:'Contact and target role',content:'Use a reachable email and phone number. Include a portfolio only if relevant and safe to share.'},
+    {title:'Evidence for the vacancy',content:`Compare the listed requirements with your actual skills, such as ${example.skills.slice(0,3).join(', ')}. Leave unsupported claims out.`},
+    {title:'Project evidence',content:`Review the illustrative project ${example.projects[0]?.title || 'shown below'}. Explain your own contribution, method and how you verified the outcome.`},
+    {title:'Final document check',content:'Follow the requested file format. Check extracted text, dates, contact details and reading order before submission.'}
   ];
 
   // Prepare FAQ schema dynamically for search engine bots
@@ -123,20 +84,20 @@ export default async function ResumeExamplePage({ params }: Props) {
         <div className="bg-white border border-slate-100 rounded-[3rem] p-8 md:p-16 shadow-sm space-y-6 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-80 h-80 bg-indigo-50 rounded-full -mr-40 -mt-40 blur-3xl"></div>
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-xs font-bold tracking-wider uppercase relative z-10">
-            <Briefcase size={14} /> Official 2026 Sample
+            <Briefcase size={14} /> Illustrative Resume Sample
           </div>
           <h1 className="text-3xl md:text-6xl font-black text-slate-900 tracking-tight leading-none relative z-10">
             {example.role} <span className="text-indigo-600">Resume Example</span> for Freshers
           </h1>
           <p className="text-lg md:text-xl text-slate-500 max-w-3xl leading-relaxed relative z-10">
             Illustrative resume example. Names, achievements and metrics are samples, not verified employment records. 
-            Optimized specifically for Indian candidates applying to top MNCs and hyper-growth startups.
+            Adapt the example to your actual experience and the vacancy.
           </p>
 
           <div className="pt-6 border-t border-slate-100 grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
             <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100">
-              <span className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Average Starting Package</span>
-              <span className="text-xl font-bold text-slate-800">{example.marketSalary}</span>
+              <span className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Compensation</span>
+              <span className="text-xl font-bold text-slate-800">Check current vacancy</span>
             </div>
             <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100">
               <span className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">ATS Testing Metric</span>
@@ -144,7 +105,7 @@ export default async function ResumeExamplePage({ params }: Props) {
             </div>
             <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100">
               <span className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Difficulty Tier</span>
-              <span className="text-xl font-bold text-slate-800">Highly Competitive</span>
+              <span className="text-xl font-bold text-slate-800">Varies by vacancy</span>
             </div>
           </div>
         </div>
@@ -169,7 +130,7 @@ export default async function ResumeExamplePage({ params }: Props) {
                 <Sparkles className="text-amber-500 animate-pulse" size={18} /> Crucial ATS Target Keywords
               </h3>
               <p className="text-xs text-slate-500 leading-relaxed">
-                Automated matching programs scan your document looking for these exact key-phrases. Maximize your ranking chances by naturally weaving these terms across your projects and work experience:
+                Consider these terms only when relevant to the vacancy and supported by your actual experience:
               </p>
               <div className="flex flex-wrap gap-2 pt-2">
                 {example.highValueKeywords.map((keyword) => (
