@@ -12,7 +12,10 @@
     "build": "next build",
     "start": "next start -p 3000",
     "lint": "next lint",
-    "test:quality": "tsx scripts/test-resume-quality.ts"
+    "test:quality": "tsx scripts/test-resume-quality.ts",
+    "test:live": "node scripts/test-live.mjs",
+    "test:templates": "node scripts/test-templates.mjs",
+    "test:pdf": "node scripts/test-pdf.mjs"
   },
   "dependencies": {
     "@google/genai": "^1.29.0",
