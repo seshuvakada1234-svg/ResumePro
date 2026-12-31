@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "/", "/templates", "/ats-checker", "/ats-score",
     "/ats-format", "/ats-score-guide", "/resume-examples", "/resume-guide",
-    "/contact", "/privacy", "/terms", "/about", "/blog",
+    "/editorial-policy", "/contact", "/privacy", "/terms", "/about", "/blog",
     "/tips", "/tips/resume-writing", "/tips/tcs-resume",
     ...templates.map(item => `/templates/${item.id}`),
     ...Object.values(RESUME_EXAMPLES).map(item => `/resume-examples/${item.slug}`),

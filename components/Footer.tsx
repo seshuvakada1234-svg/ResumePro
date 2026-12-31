@@ -32,51 +32,11 @@ const Footer: React.FC = () => {
               
               {/* Social row with gap-4 (16px) and perfect centering on mobile */}
               <div className="flex gap-4 justify-center md:justify-start w-full">
-                <a 
-                  href="https://facebook.com" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="w-10 h-10 rounded-full bg-slate-50 hover:bg-[#5B4DFF]/10 text-slate-400 hover:text-[#5B4DFF] flex items-center justify-center transition-all duration-300 border border-slate-100"
-                  aria-label="Facebook"
-                >
-                  <Facebook size={18} />
-                </a>
-                <a 
-                  href="https://linkedin.com" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="w-10 h-10 rounded-full bg-slate-50 hover:bg-[#5B4DFF]/10 text-slate-400 hover:text-[#5B4DFF] flex items-center justify-center transition-all duration-300 border border-slate-100"
-                  aria-label="LinkedIn"
-                >
-                  <Linkedin size={18} />
-                </a>
-                <a 
-                  href="https://twitter.com" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="w-10 h-10 rounded-full bg-slate-50 hover:bg-[#5B4DFF]/10 text-slate-400 hover:text-[#5B4DFF] flex items-center justify-center transition-all duration-300 border border-slate-100"
-                  aria-label="X (Twitter)"
-                >
-                  <Twitter size={18} />
-                </a>
-                <a 
-                  href="https://instagram.com" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="w-10 h-10 rounded-full bg-slate-50 hover:bg-[#5B4DFF]/10 text-slate-400 hover:text-[#5B4DFF] flex items-center justify-center transition-all duration-300 border border-slate-100"
-                  aria-label="Instagram"
-                >
-                  <Instagram size={18} />
-                </a>
-                <a 
-                  href="https://github.com" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="w-10 h-10 rounded-full bg-slate-50 hover:bg-[#5B4DFF]/10 text-slate-400 hover:text-[#5B4DFF] flex items-center justify-center transition-all duration-300 border border-slate-100"
-                  aria-label="GitHub"
-                >
-                  <Github size={18} />
-                </a>
+                
+                
+                
+                
+                
               </div>
             </div>
 
@@ -115,6 +75,7 @@ const Footer: React.FC = () => {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/editorial-policy" className="hover:text-[#5B4DFF] transition-colors py-1 block">Editorial Policy</Link>
                   <Link href="/blog" className="hover:text-[#5B4DFF] transition-colors py-1 block">
                     Blog
                   </Link>
